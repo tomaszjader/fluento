@@ -1,8 +1,8 @@
 ﻿// Bump the shell version when changing application files. Audio is cached separately.
 const prefix='fluento-'+self.registration.scope
-const shell=prefix+'-shell-1', sound=prefix+'-audio-1'
+const shell=prefix+'-shell-2', sound=prefix+'-audio-1'
 const root=new URL('./',self.location.href)
-const assets=['index.html','manifest.webmanifest','icon-192.png','icon-512.png','jezyki.css','angielski.css','mobile.css','mobile.js','london.svg','chinski/pekin.svg','chinski/index.html']
+const assets=['index.html','manifest.webmanifest','icon-192.png','icon-512.png','favicon.svg','favicon.ico','jezyki.css','angielski.css','mobile.css','mobile.js','london.svg','chinski/pekin.svg','chinski/index.html']
 for(const folder of ['','chinski/']){
  for(const file of ['app.js','bank.js','data.js','metody.js','icons.js','slowa.js','paczki.js','packs.css'])assets.push(folder+file)
 }
