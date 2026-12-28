@@ -1,0 +1,46 @@
+﻿# Fluento
+
+**[Otwórz aplikację Fluento](https://tomaszjader.github.io/fluento/)**
+
+Fluento pomaga osobom polskojęzycznym ćwiczyć angielski i mandaryński. Słuchasz krótkich zdań, powtarzasz je za lektorem i próbujesz odtworzyć je z pamięci. Możesz zacząć bez zakładania konta.
+
+| Kurs | Bank słów | Lekcje w banku | Dodatkowe ćwiczenia |
+| --- | ---: | ---: | --- |
+| [Angielski](https://tomaszjader.github.io/fluento/#angielski) | 4000 haseł | 400 | Rozróżnianie podobnych dźwięków |
+| [Chiński mandaryński](https://tomaszjader.github.io/fluento/chinski/index.html) | 4000 haseł | 400 | Cztery tony, znaki uproszczone i opcjonalny pinyin |
+
+## Pierwsza lekcja
+
+1. Wybierz język. Na ekranie **Dzisiaj** możesz zacząć od krótkiej rozmowy w kawiarni lub herbaciarni.
+2. Otwórz **Bank 4000 słów** i wybierz paczkę. Każda zawiera 100 lekcji po 10 haseł.
+3. Posłuchaj zdania i powtórz je razem z lektorem. Jeśli potrzebujesz więcej czasu, wybierz prędkość **0,75×**.
+4. Uzupełnij lukę, a potem spróbuj powiedzieć całe zdanie na podstawie polskiego tłumaczenia.
+5. Odsłoń odpowiedź i oceń się przyciskiem **Powtórz**, **Trudne** lub **Umiem**. Aplikacja wykorzysta tę ocenę do zaplanowania powtórek.
+
+W zakładce **Metody** znajdziesz 12 zasad nauki z przykładami. W **Odkrywaj** możesz zapisać własną historię z poznanymi zwrotami. Aby zmienić kurs, wybierz ikonę języków w prawym górnym rogu.
+
+## Postępy i prywatność
+
+Przeglądarka zapisuje postępy i notatki osobno dla każdego języka w `localStorage`. Dane nie synchronizują się między urządzeniami. Wersja lokalna i strona na GitHub Pages mają oddzielne zapisy. Wyczyszczenie danych witryny usuwa zapisane postępy.
+
+## Uruchomienie lokalne
+
+[Pobierz repozytorium jako ZIP](https://github.com/tomaszjader/fluento/archive/refs/heads/main.zip), rozpakuj cały folder i otwórz główny plik `index.html` w przeglądarce. Pliki z nagraniami są częścią projektu, więc po pobraniu możesz ćwiczyć offline.
+
+Jeśli korzystasz z Git i Pythona, możesz też uruchomić lokalny serwer.
+
+```sh
+git clone https://github.com/tomaszjader/fluento.git
+cd fluento
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Otwórz [lokalną stronę Fluento](http://127.0.0.1:8000/). Projekt korzysta z HTML, CSS i JavaScriptu bez etapu kompilacji. GitHub Pages publikuje stronę z katalogu głównego gałęzi `main`.
+
+## Materiały i źródła
+
+- Pełne banki można pobrać w formacie CSV dla [angielskiego](./caly-bank.csv) i [mandaryńskiego](./chinski/caly-bank.csv). W aplikacji można też pobrać pojedynczą paczkę.
+- Dobór haseł uwzględnia częstość użycia według [wordfreq](https://github.com/rspeer/wordfreq) i dostępność przykładów. Banki obejmują różne formy wyrazów i nie stanowią ścisłego rankingu częstości.
+- Większość przykładów pochodzi z [Tatoeba](https://tatoeba.org/) na licencji [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/). Autorów i odnośniki do zdań znajdziesz na kartach oraz w plikach CSV.
+- Nagrania są syntetyczne. Znaczenia haseł w paczkach 2–4 i zapis pinyin wygenerowano automatycznie. Część par chińsko-polskich połączono przez wspólne zdanie angielskie, więc tłumaczenia mogą różnić się znaczeniem.
+- Zakładka **Metody** odwołuje się do poradnika *Językowy Paszport* (Planeta Abstrakcja, 2024). Ikony pochodzą z [Lucide](https://lucide.dev/).
