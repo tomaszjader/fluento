@@ -1,0 +1,4 @@
+﻿.lang-link{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#36364c;text-decoration:none;background:white;border:1px solid #dedeea;padding:10px 12px;border-radius:14px;white-space:nowrap}
+.lang-link:hover{background:#f2effc}
+.lang-link svg:last-child{width:15px}
+@media(max-width:680px){.lang-link{padding:8px;gap:3px}.lang-link span{display:none}header .row{gap:5px}header h1{overflow-wrap:anywhere;min-width:0}}
