@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="pl">
 <head>
 <meta charset="utf-8">
@@ -49,6 +49,12 @@ window.addEventListener('hashchange',()=>location.reload())
  .picker .art b{left:14px;top:14px}
 }
 </style>
+<meta name="theme-color" content="#f8f9fc">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="mobile.css">
+<script src="mobile.js"></script>
 </head>
 <body>
 <template id="choice">
@@ -67,6 +73,15 @@ window.addEventListener('hashchange',()=>location.reload())
 </a>
 </nav>
 <footer><i data-lucide="bookmark-check"></i>Postępy zapisują się osobno dla każdego języka.</footer>
+<div class="tools">
+<button id="installApp" class="install" onclick="installApp()"><em data-lucide="download"></em>Zainstaluj aplikację</button>
+</div>
+<dialog id="installHelp">
+<h2>Fluento na telefonie</h2>
+<p><b>iPhone</b> · Otwórz stronę w Safari, wybierz „Udostępnij” i „Do ekranu początkowego”. Włącz otwieranie jako aplikację, jeśli widzisz tę opcję.</p>
+<p><b>Android</b> · Otwórz menu Chrome i wybierz „Dodaj do ekranu głównego” lub „Zainstaluj aplikację”.</p>
+<p>Po pierwszym uruchomieniu online możesz uczyć się bez internetu. Przed wyjazdem zapisz nagrania z wybranych lekcji.</p>
+<form method="dialog"><button class="install">Zamknij</button></form></dialog>
 </section>
 </template>
 <script src="icons.js"></script>
@@ -80,6 +95,8 @@ if(english){
 }else{
  document.body.className='picker'
  document.body.append(document.querySelector('#choice').content.cloneNode(true))
+ document.querySelector('.tools').insertAdjacentHTML('beforeend',themeControl())
+ if(!canCache)document.getElementById('installApp').hidden=true
  lucide.createIcons()
 }
 </script>

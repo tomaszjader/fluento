@@ -73,13 +73,13 @@ function unitPage(n){
  unit=n
  db.lastPack=Math.floor(n/100);save()
  const ids=groupIds(n),pending=ids.filter(i=>!bankState()[i])
- render(1,'<div class="bank">'+btn('← Bank słów','bankHome('+Math.floor(n/10)+')','soft')+'<article class="bank-intro"><h2>Od słowa do zdania</h2><p>Posłuchaj, powtórz za lektorem i zmień jeden szczegół. Zakryj odpowiedź i uzupełnij lukę. Na koniec opowiedz krótką historię z trzema słowami z lekcji.</p><div class="row">'+btn('1. Poznaj zdania','beginBank('+n+',0)','primary')+btn('2. Uzupełnij luki','beginBank('+n+',1)','soft')+btn('3. Powiedz z pamięci','beginBank('+n+',2)','soft')+'</div>'+(pending.length&&pending.length<10?btn('Dokończ · '+pending.length+' słów','beginBank('+n+',1,true)','soft'):'')+'</article>'+ids.map(wordLine).join('')+'</div>','Lekcja '+(n+1))
+ render(1,'<div class="bank">'+btn('← Bank słów','bankHome('+Math.floor(n/10)+')','soft')+'<article class="bank-intro"><h2>Od słowa do zdania</h2><p>Posłuchaj, powtórz za lektorem i zmień jeden szczegół. Zakryj odpowiedź i uzupełnij lukę. Na koniec opowiedz krótką historię z trzema słowami z lekcji.</p><div class="row">'+btn('1. Poznaj zdania','beginBank('+n+',0)','primary')+btn('2. Uzupełnij luki','beginBank('+n+',1)','soft')+btn('3. Powiedz z pamięci','beginBank('+n+',2)','soft')+'</div>'+(canCache?btn('Zapisz nagrania offline','cacheLesson(this,'+n+')','soft'):'')+(pending.length&&pending.length<10?btn('Dokończ · '+pending.length+' słów','beginBank('+n+',1,true)','soft'):'')+'</article>'+ids.map(wordLine).join('')+'</div>','Lekcja '+(n+1))
 }
 function speakBank(i,rate=1){
  player.onended=null
  player.src='bank-audio/'+i+'.mp3'
  player.playbackRate=rate
- player.play().catch(()=>{})
+ player.play().catch(audioError)
 }
 function beginBank(n,type=2,remaining=false,pack=-1){
  reviewPack=pack

@@ -44,3 +44,11 @@ Otwórz [lokalną stronę Fluento](http://127.0.0.1:8000/). Projekt korzysta z H
 - Większość przykładów pochodzi z [Tatoeba](https://tatoeba.org/) na licencji [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/). Autorów i odnośniki do zdań znajdziesz na kartach oraz w plikach CSV.
 - Nagrania są syntetyczne. Znaczenia haseł w paczkach 2–4 i zapis pinyin wygenerowano automatycznie. Część par chińsko-polskich połączono przez wspólne zdanie angielskie, więc tłumaczenia mogą różnić się znaczeniem.
 - Zakładka **Metody** odwołuje się do poradnika *Językowy Paszport* (Planeta Abstrakcja, 2024). Ikony pochodzą z [Lucide](https://lucide.dev/).
+
+## Telefon, motyw i tryb offline
+
+Na stronie wyboru języka wybierz **Zainstaluj aplikację**. Jeśli przeglądarka nie wyświetli systemowego instalatora, zobaczysz instrukcje dla Androida i iPhone’a. Instalacja wymaga otwarcia strony przez HTTPS lub lokalny serwer na localhost.
+
+Fluento domyślnie używa motywu systemowego. Przycisk z księżycem lub słońcem zmienia motyw dla obu kursów i zapamiętuje wybór.
+
+Po pierwszym wczytaniu online i zakończeniu zapisu aplikacji możesz otwierać lekcje bez sieci. Nagrania zapisują się podczas odsłuchu. Aby przygotować się do nauki w podróży, wybierz lekcję w banku słów, dotknij **Zapisz nagrania offline** i poczekaj na wynik **10/10**. Przeglądarka może usunąć dane podręczne przy braku miejsca. Pobieranie CSV i otwieranie zewnętrznych źródeł wymaga internetu.
