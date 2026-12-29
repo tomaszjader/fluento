@@ -1,16 +1,17 @@
+const lines=[...lessons.flatMap(l=>l[2].map(c=>c[1])),...lessons.flatMap(l=>[l[1],...l[3]]),...(synthetic?sounds:["ship","sheep","live","leave","Thanks! Have a great day!"])]
 const $=q=>document.querySelector(q), icon=n=>'<em data-lucide="'+n+'"></em>', box=(n,c='')=>'<i class="'+c+'">'+icon(n)+'</i>'
 const btn=(t,a,c='')=>'<button class="'+c+'" onclick="'+a+'">'+t+'</button>', row=s=>'<div class="row">'+s+'</div>', item=(n,c,t,s,a)=>btn(box(n,c)+'<span>'+t+'<small>'+s+'</small></span>'+icon('chevron-right'),a,'item')
 const nav=['Dzisiaj','Fiszki','Mówienie','Odkrywaj','Postępy','Metody'],icons=['house','layers','mic','compass','chart-no-axes-column','book-open']
 const date=(d=0)=>{let x=new Date();x.setDate(x.getDate()+d);return x.toLocaleDateString('sv-SE')}
-let db=JSON.parse(localStorage.fluento||'{"cards":{},"days":{},"done":{},"notes":{}}'),player=new Audio(),queue=[],mode=0,pos=0,topic=0
-function save(){localStorage.fluento=JSON.stringify(db)}
+let db=JSON.parse(localStorage[storageKey]||'{"cards":{},"days":{},"done":{},"notes":{}}'),player=new Audio(),queue=[],mode=0,pos=0,topic=0
+function save(){localStorage[storageKey]=JSON.stringify(db)}
 function mark(k){let a=db.days[date()]??=[];if(!a.includes(k))a.push(k);save()}
-function play(i,r=1){player.onended=null;player.src='audio/'+i+'.wav';player.playbackRate=r;player.play().catch(audioError)}
+function play(i,r=1){player.onended=null;if(synthetic)return speak(lines[i],r);player.src='audio/'+i+'.wav';player.playbackRate=r;player.play().catch(audioError)}
 const sound=i=>row(btn(icon('volume-2')+'Odsłuchaj','play('+i+')','soft')+btn('0,75×','play('+i+',.75)','soft'))
 function render(tab,body,title=nav[tab]){
-player.onended=null;player.pause()
+player.onended=null;player.pause();stopSpeech()
 $('aside').innerHTML='<strong>'+icon('audio-lines')+'Fluento</strong>'+nav.map((v,i)=>btn(icon(icons[i])+v,'page('+i+')',tab===i?'on':'')).join('')
-$('main').innerHTML='<header><h1>'+title+'</h1>'+row('<a class="lang-link" href="index.html" aria-label="Zmień język" title="Zmień język">'+icon('languages')+'<span>Angielski</span>'+icon('chevron-down')+'</a>'+themeControl())+'</header>'+body
+$('main').innerHTML='<header><h1>'+title+'</h1>'+row('<a class="lang-link" href="index.html" aria-label="Zmień język" title="Zmień język">'+icon('languages')+'<span>'+language+'</span>'+icon('chevron-down')+'</a>'+themeControl())+'</header>'+body
 lucide.createIcons();window.scrollTo(0,0)}
 const cards=lessons.flatMap(l=>l[2]),due=()=>cards.map((_,i)=>i).filter(i=>db.cards[i]?.due<=date())
 function stats(){
@@ -40,7 +41,7 @@ return card(t,'<h2>'+(queue.length?'Gotowe!':'Wszystko powtórzone!')+'</h2><p>'
 let [pl,en]=cards[i],talk=mode===2,shadow=mode===6
 let s='<progress value="'+pos+'" max="'+queue.length+'"></progress><p>'+(pos+1)+' / '+queue.length+'</p>'
 if(talk)s+='<b>'+l[3][pos]+'</b>'+sound(16+6*topic+pos)
-s+='<p>'+(shadow?'Mów razem z lektorem.':talk?'Odpowiedz na głos po angielsku.':'Powiedz po angielsku z pamięci.')+'</p><h2>'+pl+'</h2>'
+s+='<p>'+(shadow?'Mów razem z lektorem.':talk?'Odpowiedz na głos po '+adverb+'.':'Powiedz po '+adverb+' z pamięci.')+'</p><h2>'+pl+'</h2>'
 if(show||shadow)s+='<h2>'+en+'</h2>'+sound(i)+'<hr>'+(talk||shadow?btn('Dalej '+icon('arrow-right'),'rate(2)','primary'):row(btn('Powtórz','rate(0)','orange')+btn('Trudne','rate(1)','soft')+btn('Umiem','rate(2)','primary')))
 else s+=btn(talk?'Przykładowa odpowiedź':'Pokaż odpowiedź','step(true)','primary')
 card(t,s+tip(talk?3:shadow?2:mode===5?1:0),mode===5?'Powtórka':l[0])

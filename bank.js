@@ -1,3 +1,4 @@
+const exportDir=synthetic?lang+'/':''
 const packSize=1000
 const lessonSize=10
 const packTotal=vocabulary.length/packSize
@@ -41,8 +42,8 @@ function bankHome(n){
   '<p>Po 10 słów na lekcję. Posłuchaj zdań, uzupełnij luki i spróbuj powiedzieć każde zdanie z pamięci.</p>'+
   '<div class="row">'+btn(heading,'unitPage('+next+')','primary')+
   (due?btn('Powtórz z paczki · '+due,'beginBank(-1,2,false,'+pack+')','soft'):'')+
-  '<a download href="'+(pack+1)*1000+'-slow.csv">Pobierz paczkę CSV</a></div></article>'
- render(1,'<div class="bank">'+intro+'<input type="search" aria-label="Szukaj we wszystkich paczkach" placeholder="Szukaj we wszystkich paczkach…" oninput="findWord(this.value)"><div id="matches"></div><details class="rule"><summary>Skąd pochodzą słowa i przykłady?</summary><p>Kolejność uwzględnia częstość w danych wordfreq i dostępność przykładów. Liczymy różne formy wyrazów, a w mandaryńskim również partykuły i połączenia wyrazów. To wybór do ćwiczeń, nie ścisły ranking.</p><p>Znaczenia w paczkach 2–4 przetłumaczono automatycznie. Sprawdź sens słowa w zdaniu. Większość przykładów pochodzi z Tatoeba na licencji <a href="https://creativecommons.org/licenses/by/2.0/fr/" target="_blank" rel="noopener">CC BY 2.0 FR</a>. Autorzy i linki są przy każdej karcie. Audio syntetyczne. '+(zh?'Zastosowano znaki uproszczone i automatyczny pinyin. Większość tłumaczeń połączono przez wspólne zdanie angielskie. Mogą pojawić się różnice znaczeń.':'')+'</p><a download href="caly-bank.csv">Pobierz wszystkie 4000 haseł</a></details></div>','Bank 4000 słów')
+  '<a download href="'+exportDir+(pack+1)*1000+'-slow.csv">Pobierz paczkę CSV</a></div></article>'
+ render(1,'<div class="bank">'+intro+'<input type="search" aria-label="Szukaj we wszystkich paczkach" placeholder="Szukaj we wszystkich paczkach…" oninput="findWord(this.value)"><div id="matches"></div><details class="rule"><summary>Skąd pochodzą słowa i przykłady?</summary><p>Kolejność uwzględnia częstość w danych wordfreq i dostępność przykładów. Liczymy różne formy wyrazów, a w mandaryńskim również partykuły i połączenia wyrazów. To wybór do ćwiczeń, nie ścisły ranking.</p><p>'+(synthetic?'Tłumaczenia dotyczą całych zdań połączonych przez wspólną wersję angielską. Sens może się różnić. Odsłuch wymaga głosu systemowego.':'Znaczenia w paczkach 2–4 przetłumaczono automatycznie.')+' Sprawdź sens słowa w zdaniu. Większość przykładów pochodzi z Tatoeba na licencji <a href="https://creativecommons.org/licenses/by/2.0/fr/" target="_blank" rel="noopener">CC BY 2.0 FR</a>. Autorzy i linki są przy każdej karcie. Audio syntetyczne. '+(zh?'Zastosowano znaki uproszczone i automatyczny pinyin. Większość tłumaczeń połączono przez wspólne zdanie angielskie. Mogą pojawić się różnice znaczeń.':'')+'</p><a download href="'+exportDir+'caly-bank.csv">Pobierz wszystkie 4000 haseł</a></details></div>','Bank 4000 słów')
  findWord('')
 }
 const fold=t=>t.toLocaleLowerCase('pl').normalize('NFD').replace(/[\u0300-\u036f\s]/g,'').replaceAll('ł','l')
@@ -67,16 +68,17 @@ function findWord(value){
 }
 function wordLine(i){
  const [w,g,s,p,py]=vocabulary[i]
- return item('headphones',bankState()[i]?'green':'',w+(py?' <span class="py">'+py+'</span>':'')+' · '+g,'Lekcja '+(Math.floor(i/10)+1)+' · '+p,'example('+i+')')
+ return item('headphones',bankState()[i]?'green':'',w+(py?' <span class="py">'+py+'</span>':'')+(synthetic?' · '+s:' · '+g),'Lekcja '+(Math.floor(i/10)+1)+' · '+p,'example('+i+')')
 }
 function unitPage(n){
  unit=n
  db.lastPack=Math.floor(n/100);save()
  const ids=groupIds(n),pending=ids.filter(i=>!bankState()[i])
- render(1,'<div class="bank">'+btn('← Bank słów','bankHome('+Math.floor(n/10)+')','soft')+'<article class="bank-intro"><h2>Od słowa do zdania</h2><p>Posłuchaj, powtórz za lektorem i zmień jeden szczegół. Zakryj odpowiedź i uzupełnij lukę. Na koniec opowiedz krótką historię z trzema słowami z lekcji.</p><div class="row">'+btn('1. Poznaj zdania','beginBank('+n+',0)','primary')+btn('2. Uzupełnij luki','beginBank('+n+',1)','soft')+btn('3. Powiedz z pamięci','beginBank('+n+',2)','soft')+'</div>'+(canCache?btn('Zapisz nagrania offline','cacheLesson(this,'+n+')','soft'):'')+(pending.length&&pending.length<10?btn('Dokończ · '+pending.length+' słów','beginBank('+n+',1,true)','soft'):'')+'</article>'+ids.map(wordLine).join('')+'</div>','Lekcja '+(n+1))
+ render(1,'<div class="bank">'+btn('← Bank słów','bankHome('+Math.floor(n/10)+')','soft')+'<article class="bank-intro"><h2>Od słowa do zdania</h2><p>Posłuchaj, powtórz za lektorem i zmień jeden szczegół. Zakryj odpowiedź i uzupełnij lukę. Na koniec opowiedz krótką historię z trzema słowami z lekcji.</p><div class="row">'+btn('1. Poznaj zdania','beginBank('+n+',0)','primary')+btn('2. Uzupełnij luki','beginBank('+n+',1)','soft')+btn('3. Powiedz z pamięci','beginBank('+n+',2)','soft')+'</div>'+(canCache&&!synthetic?btn('Zapisz nagrania offline','cacheLesson(this,'+n+')','soft'):'')+(pending.length&&pending.length<10?btn('Dokończ · '+pending.length+' słów','beginBank('+n+',1,true)','soft'):'')+'</article>'+ids.map(wordLine).join('')+'</div>','Lekcja '+(n+1))
 }
 function speakBank(i,rate=1){
  player.onended=null
+ if(synthetic)return speak(vocabulary[i][2],rate)
  player.src='bank-audio/'+i+'.mp3'
  player.playbackRate=rate
  player.play().catch(audioError)
@@ -93,7 +95,7 @@ function example(i){
 }
 function credit(refs){
  if(!refs.length)return "<small>Przykład własny Fluento</small>"
- return '<details class="rule"><summary>Źródło i autorzy</summary>Tatoeba · <a href="https://creativecommons.org/licenses/by/2.0/fr/" target="_blank" rel="noopener">CC BY 2.0 FR</a><br>'+refs.map(([id,user],j)=>'<a target="_blank" rel="noopener" href="https://tatoeba.org/en/sentences/show/'+id+'">'+[(zh?'ZH':'EN'),'PL','EN'][j]+' · '+user+'</a>').join(' / ')+'</details>'
+ return '<details class="rule"><summary>Źródło i autorzy</summary>Tatoeba · <a href="https://creativecommons.org/licenses/by/2.0/fr/" target="_blank" rel="noopener">CC BY 2.0 FR</a><br>'+refs.map(([id,user],j)=>'<a target="_blank" rel="noopener" href="https://tatoeba.org/en/sentences/show/'+id+'">'+[(lang.toUpperCase()),'PL','EN'][j]+' · '+user+'</a>').join(' / ')+'</details>'
 }
 function bankCard(reveal=false){
  const i=deck[cursor],back=unit<0?'bankHome()':'unitPage('+unit+')'
@@ -103,13 +105,13 @@ function bankCard(reveal=false){
  }
  const [w,g,s,p,py,pys,refs]=vocabulary[i]
  answered=reveal
- const rx=zh?new RegExp(w):new RegExp('\\b'+w+'\\b','i')
+ const rx=zh?new RegExp(w):new RegExp('(?<!\\p{L})'+w+'(?!\\p{L})','iu')
  let content='<progress value="'+(cursor+1)+'" max="'+deck.length+'"></progress><p>'+(cursor+1)+' / '+deck.length+' · '+['Posłuchaj i powtórz','Powiedz brakujące słowo','Przetłumacz na głos'][exercise]+'</p><h2>'+p+'</h2>'
  if(!exercise||reveal){
-  content+='<div class="bank-sentence" lang="'+(zh?'zh-Hans':'en')+'">'+s.replace(rx,'<mark>$&</mark>')+'</div>'+(zh?'<span class="py">'+pys+'</span>':'')+'<p><b>'+w+'</b> '+(zh?'<span class="py">'+py+'</span>':'')+' · '+g+'</p>'+row(btn(icon('volume-2')+'Odsłuchaj','speakBank('+i+')','soft')+btn('0,75×','speakBank('+i+',.75)','soft'))
+  content+='<div class="bank-sentence" lang="'+(lang)+'">'+s.replace(rx,'<mark>$&</mark>')+'</div>'+(zh?'<span class="py">'+pys+'</span>':'')+'<p><b>'+w+'</b> '+(zh?'<span class="py">'+py+'</span>':'')+(synthetic?'':' · '+g)+'</p>'+row(btn(icon('volume-2')+'Odsłuchaj','speakBank('+i+')','soft')+btn('0,75×','speakBank('+i+',.75)','soft'))
   content+='<hr>'+(exercise?row(btn('Powtórz','bankRate(0)','orange')+btn('Trudne','bankRate(1)','soft')+btn('Umiem','bankRate(2)','primary')):btn(deck.length===1?'Zobacz lekcję':'Dalej',deck.length===1?back:'cursor++;bankCard()','primary'))+credit(refs)
  }else{
-  if(exercise===1) content+='<div class="bank-sentence">'+s.replace(rx,' ____ ')+'</div><details class="rule"><summary>Podpowiedź</summary>'+g+'</details>'
+  if(exercise===1) content+='<div class="bank-sentence">'+s.replace(rx,' ____ ')+'</div><details class="rule"><summary>Podpowiedź</summary>'+(synthetic?w[0]+'… ('+w.length+')':g)+'</details>'
   content+=btn('Pokaż odpowiedź','bankCard(true)','primary')+tip(0)
  }
  if(refs.length===3)content+='<small>Tłumaczenie pośrednie przez angielski</small>'

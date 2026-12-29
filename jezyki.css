@@ -2,3 +2,13 @@
 .lang-link:hover{background:#f2effc}
 .lang-link svg:last-child{width:15px}
 @media(max-width:680px){.lang-link{padding:8px;gap:3px}.lang-link span{display:none}header .row{gap:5px}header h1{overflow-wrap:anywhere;min-width:0}}
+
+.picker .ru{--accent:#276197}
+html .picker a.ru .art,html[data-course="ru"] body .hero{background-color:#cde9ff;background-image:url(ru/city.svg);background-position:right bottom;background-repeat:no-repeat}
+html[data-course="ru"] body .hero:before{background:linear-gradient(105deg,#cde9ff 34%,transparent 73%)}
+.picker .ru .art img{background:#cde9ff}
+
+.picker .es{--accent:#b54929}
+html .picker a.es .art,html[data-course="es"] body .hero{background-color:#ffe8b9;background-image:url(es/city.svg);background-position:right bottom;background-repeat:no-repeat}
+html[data-course="es"] body .hero:before{background:linear-gradient(105deg,#ffe8b9 34%,transparent 73%)}
+.picker .es .art img{background:#ffe8b9}

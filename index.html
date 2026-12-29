@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fluento • Wybór języka</title>
 <link rel="stylesheet" href="jezyki.css">
+<script src="courses.js"></script>
 <script>
-const english=location.hash==='#angielski'
-if(english){
- document.title='Fluento • Angielski'
+if(course){
+ document.title='Fluento • '+language
+ document.documentElement.dataset.course=lang
  for(const file of ['packs.css','angielski.css']){
   const link=document.createElement('link')
   link.rel='stylesheet';link.href=file;document.head.append(link)
@@ -72,6 +73,14 @@ window.addEventListener('hashchange',()=>location.reload())
 <div class="art"><img src="chinski/pekin.svg" alt=""><b>ZH</b></div>
 <div class="caption"><div><h2>Chiński</h2><span>Mandaryński · <span lang="zh-Hans">普通话</span></span></div><i data-lucide="arrow-right"></i></div>
 </a>
+<a class="ru" href="#rosyjski">
+<div class="art"><img src="ru/city.svg" alt=""><b>RU</b></div>
+<div class="caption"><div><h2>Rosyjski</h2><span lang="ru">Русский</span></div><i data-lucide="arrow-right"></i></div>
+</a>
+<a class="es" href="#hiszpanski">
+<div class="art"><img src="es/city.svg" alt=""><b>ES</b></div>
+<div class="caption"><div><h2>Hiszpański</h2><span lang="es">Español</span></div><i data-lucide="arrow-right"></i></div>
+</a>
 </nav>
 <footer><i data-lucide="bookmark-check"></i>Postępy zapisują się osobno dla każdego języka.</footer>
 <div class="tools">
@@ -87,9 +96,9 @@ window.addEventListener('hashchange',()=>location.reload())
 </template>
 <script src="icons.js"></script>
 <script>
-if(english){
+if(course){
  document.body.append(document.createElement('aside'),document.createElement('main'))
- for(const name of ['data','metody','slowa','paczki','bank','app']){
+ for(const name of ['data',...(synthetic?['translations',lang+'/words']:['slowa','paczki']),'metody','bank','app']){
   const script=document.createElement('script')
   script.async=false;script.src=name+'.js';document.body.append(script)
  }
