@@ -8,11 +8,11 @@ for(const lang of ['en','es','ru','zh']){
  const vocabulary=Array.from({length:4000},()=>[word,'herbata',word+'!','Herbata!','chá','chá',[]])
  const ctx=vm.createContext({
   assert,lang,language:lang,synthetic,storageKey:lang,vocabulary,localStorage,
-  document:{querySelector:q=>dom[q]??={},body:{classList:{toggle(){}}}},
-  window:{scrollTo(){}},lucide:{createIcons(){}},themeControl:()=>'',audioError(){},
+  setInterval(){},document:{addEventListener(){},querySelector:q=>dom[q]??={},body:{classList:{toggle(){}}}},
+  window:{addEventListener(){},scrollTo(){}},lucide:{createIcons(){}},themeControl:()=>'',audioError(){},
   stopSpeech(){},speak(){},Audio:class{pause(){} play(){return Promise.resolve()}}
  })
- for(const file of [dir+'data',...(synthetic?['translations']:[]),dir+'metody',dir+'bank','reviews',dir+'app']){
+ for(const file of [dir+'data',...(synthetic?['translations']:[]),dir+'metody',dir+'bank','reviews',...(dir?['chinski/tone-pitch','chinski/tone-trainer']:[]),dir+'app']){
   vm.runInContext(fs.readFileSync(file+'.js','utf8'),ctx)
  }
  vm.runInContext(`

@@ -8,7 +8,7 @@ function mark(k){let a=db.days[date()]??=[];if(!a.includes(k))a.push(k);save()}
 function play(i,r=1){player.onended=null;player.src='audio/'+i+'.mp3';player.playbackRate=r;player.play().catch(audioError)}
 const sound=i=>row(btn(icon('volume-2')+'Odsłuchaj','play('+i+')','soft')+btn('0,75×','play('+i+',.75)','soft'))
 function render(tab,body,title=nav[tab]){
-player.onended=null;player.pause()
+toneTrainer.close();player.onended=null;player.pause()
 $('aside').innerHTML='<strong>'+icon('audio-lines')+'Fluento</strong>'+nav.map((v,i)=>btn(icon(icons[i])+v+(i===1?reviewNav():''),'page('+i+')',tab===i?'on':'')).join('')
 $('main').innerHTML='<header><h1>'+title+'</h1>'+row(btn('Pinyin','togglePin()','soft pin')+'<a class="lang-link" href="../index.html" aria-label="Zmień język" title="Zmień język">'+icon('languages')+'<span>Mandaryński</span>'+icon('chevron-down')+'</a>'+themeControl())+'</header>'+body
 applyPin();lucide.createIcons();window.scrollTo(0,0)}
@@ -87,7 +87,7 @@ const introPosition=k=>k===0?db.zeroStep||0:db.introSteps?.[k]||0
 const introTitle=k=>'Lekcja 0'+String.fromCharCode(65+k)
 const zeroLink=()=>item('sprout','green','Lekcja 0 · Podstawy',sectionsZH.filter((_,k)=>introDone(k)).length+' / 4 części · od „ja” do zamówienia','introMenu()')
 function introMenu(){
- card(0,'<h2>Mandaryński od podstaw</h2>'+sectionsZH.map(([title],k)=>
+ card(0,'<h2>Mandaryński od podstaw</h2>'+toneTrainer.link()+sectionsZH.map(([title],k)=>
   item('book-open','green',introTitle(k)+' · '+title,introDone(k)?'Powtórz':introPosition(k)?'Kontynuuj':'Zacznij','zero('+k+')')
  ).join('')+btn('Wróć do planu','page()','soft'),'Podstawy')
 }
@@ -188,9 +188,9 @@ const hero=showIntro
 let list=(m)=>courseOrder.map(i=>item('book-open',['','green','orange'][i],lessons[i][0],m===2?'Rozmowa z podpowiedziami':m===3?'Dialog, gramatyka i własna historia':m===4?(db.done[i]?'Ukończono':'Rozpocznij lekcję'):'5 zdań z nagraniami','start('+m+','+i+')')).join('')
 let shadow=item('audio-lines','green','Powtarzaj za lektorem','Shadowing · 5 zdań','start(6,'+l+')')
 let talk=item('messages-square','pink','Krótka rozmowa',lessons[l][0]+' · 5 odpowiedzi','start(2,'+l+')')
-if(!t)return render(0,'<section><div>'+reviewLink()+'<div class="hero">'+hero+'</div>'+zeroLink()+(showIntro?item('book-open','','Poznajmy się','Pomiń podstawy i zacznij lekcję 1','start(4,1)'):'' )+bankLink()+item('book-open','green','Jak uczą się poligloci?','12 zasad · jak ćwiczyć i dlaczego','guide()')+'<h2 class="heading">Plan na dziś</h2>'+shadow+talk+'</div>'+stats()+'</section>','Cześć!')
+if(!t)return render(0,'<section><div>'+reviewLink()+'<div class="hero">'+hero+'</div>'+zeroLink()+toneTrainer.link()+(showIntro?item('book-open','','Poznajmy się','Pomiń podstawy i zacznij lekcję 1','start(4,1)'):'' )+bankLink()+item('book-open','green','Jak uczą się poligloci?','12 zasad · jak ćwiczyć i dlaczego','guide()')+'<h2 class="heading">Plan na dziś</h2>'+shadow+talk+'</div>'+stats()+'</section>','Cześć!')
 if(t===4)return render(t,'<section><div>'+zeroLink()+bankLink()+list(4)+'<h2 class="heading">Poznane zdania</h2>'+(Object.keys(db.cards).map(i=>item('volume-2','green',han(cards[i].slice(1)),'Powtórka · '+db.cards[i].due,'play('+i+')')).join('')||'<p>Oceń pierwszą fiszkę, aby zobaczyć ją tutaj.</p>')+'</div>'+stats()+'</section>')
-render(t,(t===1?reviewPanel()+zeroLink()+bankLink():t===2?shadow+item('ear','orange','Cztery tony','Rozpoznaj ton sylaby „ma”','pair()'):'')+'<h2 class="heading">'+['','Fiszki · zestawy','Rozmowy','Minihistorie'][t]+'</h2>'+list(t))}
+render(t,(t===1?reviewPanel()+zeroLink()+bankLink():t===2?toneTrainer.link()+shadow+item('ear','orange','Rozpoznawanie tonów','Rozpoznaj ton sylaby „ma”','pair()'):'')+'<h2 class="heading">'+['','Fiszki · zestawy','Rozmowy','Minihistorie'][t]+'</h2>'+list(t))}
 function start(m,l=0,skipIntro=false){
  if(!skipIntro&&l===0&&(m===4||m===1)&&!db.cards[0]&&!db.done[0]&&!introDone(3)){
   const k=introDone(2)?3:2
@@ -239,7 +239,7 @@ function togglePin(){localStorage.pinZH=localStorage.pinZH==='off'?'on':'off';ap
 function pair(i=Math.floor(Math.random()*4),a=null){
 const labels=['1 · mā →','2 · má ↗','3 · mǎ ↘↗','4 · mà ↘']
 let result=a===null?row(tones.map((_,k)=>btn(labels[k],'pair('+i+','+k+')','primary')).join('')):'<p>'+(a===i?'Brawo!':'Spróbuj jeszcze raz.')+'</p>'+han(tones[i])+'Ton '+(i+1)+' · '+tones[i][2]+btn('Następny ton','pair()','primary')
-card(2,'<h2>Który ton słyszysz?</h2>'+sound(30+i)+'<p>Posłuchaj, jak zmienia się wysokość głosu.</p>'+result+tip(4),'Cztery tony')
+card(2,'<h2>Który ton słyszysz?</h2>'+sound(30+i)+'<p>Posłuchaj, jak zmienia się wysokość głosu.</p>'+result+btn('Przećwicz wymowę tego tonu','toneTrainer.open('+i+')','soft')+tip(4),'Cztery tony')
 if(a===null)play(30+i);else if(a===i)mark('pair'+i)}
 importBasics()
 page()
