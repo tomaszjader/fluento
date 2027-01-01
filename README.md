@@ -11,7 +11,7 @@ Fluento pomaga osobom polskojęzycznym ćwiczyć angielski i mandaryński. Słuc
 
 ## Pierwsza lekcja
 
-1. Wybierz język. W kursie mandaryńskiego zacznij od **Lekcji 0 · Ja i ty**. Poznasz cztery słowa i porównasz dwa zdania. W lekcji **Poznajmy się** przećwiczysz fragmenty, potem całe zdanie, a na końcu odtworzysz je z pamięci. Odsłuch pojedynczych słów wymaga głosu mandaryńskiego na urządzeniu. Do podstaw wrócisz przez **Postępy**.
+1. Wybierz język. W kursie mandaryńskiego wybierz **Lekcja 0 · Podstawy**. Cztery części prowadzą od „ja” i „ty” przez przedstawianie się do zamówienia herbaty. Najpierw poznasz 茶 (herbata), potem 绿茶 (zielona herbata), a dopiero później 一杯绿茶 (szklanka zielonej herbaty). W **Postępach** możesz wrócić do każdej części. Krótkie nagrania są dołączone do aplikacji i po zakończeniu pobierania działają offline. Nie musisz instalować głosu mandaryńskiego.
 2. Otwórz **Bank 4000 słów** i wybierz paczkę. Każda zawiera 100 lekcji po 10 haseł.
 3. Posłuchaj zdania i powtórz je razem z lektorem. Jeśli potrzebujesz więcej czasu, wybierz prędkość **0,75×**.
 4. Uzupełnij lukę, a potem spróbuj powiedzieć całe zdanie na podstawie polskiego tłumaczenia.
