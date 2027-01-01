@@ -2,6 +2,7 @@ process.chdir(require("node:path").resolve(__dirname,".."))
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm')
 const dom={},localStorage={},ctx={assert,fs,localStorage,Audio:class{pause(){} play(){return Promise.resolve()}},document:{querySelector:q=>dom[q]??={},body:{classList:{toggle(){}}}},window:{addEventListener(){},scrollTo(){}},themeControl:()=>'',lucide:{createIcons(){}},vocabulary:[],notifyOffline(){},audioError(){}}
 vm.createContext(ctx)
+vm.runInContext(fs.readFileSync("reviews.js","utf8"),ctx)
 for(let f of ['data','metody','bank','app'])vm.runInContext(fs.readFileSync('chinski/'+f+'.js','utf8'),ctx)
 vm.runInContext(`
 assert.match($('main').innerHTML,/Zacznij od zera/)
@@ -58,8 +59,8 @@ assert.equal(Object.keys(db.cards).length,15)
 assert.equal(Object.keys(db.done).length,3)
 db={cards:{0:{due:'2000-01-01',level:2}},days:{},done:{0:true},notes:{0:'tea'}}
 page();assert.match($('main').innerHTML,/LEKCJA 01 · A1/)
-start(5);assert.equal(queue[0],0);assert.equal(queue[1],5)
-step(true);rate(0);assert.equal(queue.at(-1),0)
+start(5);beginReviews();assert.equal(reviewQueue.length,1);assert.equal(reviewQueue[0].i,0)
+showReview(true);gradeReview(0);assert.equal(reviewQueue.at(-1).i,0)
 assert.equal(db.notes[0],'tea')
 togglePin();assert.equal(localStorage.pinZH,'off')
 `,ctx)

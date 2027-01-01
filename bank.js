@@ -68,7 +68,7 @@ function findWord(value){
 }
 function wordLine(i){
  const [w,g,s,p,py]=vocabulary[i]
- return item('headphones',bankState()[i]?'green':'',w+(py?' <span class="py">'+py+'</span>':'')+(synthetic?' · '+s:' · '+g),'Lekcja '+(Math.floor(i/10)+1)+' · '+p,'example('+i+')')
+ return item('headphones',bankState()[i]?'green':'',w+(py?' <span class="py">'+py+'</span>':'')+(synthetic?' · '+s:' · '+g),'Lekcja '+(Math.floor(i/10)+1)+' · '+p+(bankState()[i]?' · Powtórka '+whenDue(bankState()[i].due):''),'example('+i+')')
 }
 function unitPage(n){
  unit=n
@@ -101,7 +101,7 @@ function bankCard(reveal=false){
  const i=deck[cursor],back=unit<0?'bankHome()':'unitPage('+unit+')'
  if(i===undefined){
   const practice=exercise===0
-  return card(1,'<h2>'+(practice?'Czas na próbę z pamięci':'Sesja zakończona')+'</h2><p>'+new Set(deck).size+' różnych haseł'+(practice?'':' · do ponownego ćwiczenia w sesji było '+difficult.size)+'</p>'+(practice?btn('Uzupełnij luki','beginBank('+unit+',1)','primary'):unit<0?(bankDue(reviewPack).length?btn('Następne powtórki','beginBank(-1,2,false,'+reviewPack+')','primary'):''):('<p>Ułóż własną historię ze słowami '+deck.slice(0,3).map(j=>vocabulary[j][0]).join(', ')+'.</p>'+(exercise===1?btn('Powiedz całe zdania','beginBank('+unit+',2)','primary'):'')+(unit<399?btn(((unit+1)%100===0?'Kolejna paczka · ':'')+'Lekcja '+(unit+2),'unitPage('+(unit+1)+')','soft'):'')))+btn('Bank słów','bankHome()','soft'),'Podsumowanie')
+  return card(1,'<h2>'+(practice?'Czas na próbę z pamięci':'Sesja zakończona')+'</h2><p>'+new Set(deck).size+' różnych haseł'+(practice?'':' · do ponownego ćwiczenia w sesji było '+difficult.size)+'</p>'+(practice?'<p>Oceń słowa w następnym ćwiczeniu, aby zaplanować powtórki.</p>':reviewSummary(deck.map(j=>bankState()[j])))+(practice?btn('Uzupełnij luki','beginBank('+unit+',1)','primary'):unit<0?(bankDue(reviewPack).length?btn('Następne powtórki','beginBank(-1,2,false,'+reviewPack+')','primary'):''):('<p>Ułóż własną historię ze słowami '+deck.slice(0,3).map(j=>vocabulary[j][0]).join(', ')+'.</p>'+(exercise===1?btn('Powiedz całe zdania','beginBank('+unit+',2)','primary'):'')+(unit<399?btn(((unit+1)%100===0?'Kolejna paczka · ':'')+'Lekcja '+(unit+2),'unitPage('+(unit+1)+')','soft'):'')))+btn('Bank słów','bankHome()','soft'),'Podsumowanie')
  }
  const [w,g,s,p,py,pys,refs]=vocabulary[i]
  answered=reveal
@@ -109,7 +109,7 @@ function bankCard(reveal=false){
  let content='<progress value="'+(cursor+1)+'" max="'+deck.length+'"></progress><p>'+(cursor+1)+' / '+deck.length+' · '+['Posłuchaj i powtórz','Powiedz brakujące słowo','Przetłumacz na głos'][exercise]+'</p><h2>'+p+'</h2>'
  if(!exercise||reveal){
   content+='<div class="bank-sentence" lang="'+(lang)+'">'+s.replace(rx,'<mark>$&</mark>')+'</div>'+(zh?'<span class="py">'+pys+'</span>':'')+'<p><b>'+w+'</b> '+(zh?'<span class="py">'+py+'</span>':'')+(synthetic?'':' · '+g)+'</p>'+row(btn(icon('volume-2')+'Odsłuchaj','speakBank('+i+')','soft')+btn('0,75×','speakBank('+i+',.75)','soft'))
-  content+='<hr>'+(exercise?row(btn('Powtórz','bankRate(0)','orange')+btn('Trudne','bankRate(1)','soft')+btn('Umiem','bankRate(2)','primary')):btn(deck.length===1?'Zobacz lekcję':'Dalej',deck.length===1?back:'cursor++;bankCard()','primary'))+credit(refs)
+  content+='<hr>'+(exercise?reviewButtons('bankRate',bankState()[i]):btn(deck.length===1?'Zobacz lekcję':'Dalej',deck.length===1?back:'cursor++;bankCard()','primary'))+credit(refs)
  }else{
   if(exercise===1) content+='<div class="bank-sentence">'+s.replace(rx,' ____ ')+'</div><details class="rule"><summary>Podpowiedź</summary>'+(synthetic?w[0]+'… ('+w.length+')':g)+'</details>'
   content+=btn('Pokaż odpowiedź','bankCard(true)','primary')+tip(0)
@@ -121,8 +121,7 @@ function bankCard(reveal=false){
 function bankRate(r){
  if(!answered)return
  const i=deck[cursor],prev=bankState()[i]
- const level=r===2?Math.min(5,(prev?.level||0)+(prev?.due>date()?0:1)):0
- db.words[i]={level,due:r===2&&prev?.due>date()?prev.due:date([1,1,3,7,14,30][level])}
+ db.words[i]=nextReview(prev,r)
  if(!r){deck.push(i);difficult.add(i)}
  mark('word'+i);cursor++;bankCard()
 }
