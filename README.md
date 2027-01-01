@@ -19,6 +19,18 @@ Fluento pomaga osobom polskojęzycznym ćwiczyć angielski i mandaryński. Słuc
 
 W zakładce **Metody** znajdziesz 12 zasad nauki z przykładami. W **Odkrywaj** możesz zapisać własną historię z poznanymi zwrotami. Aby zmienić kurs, wybierz ikonę języków w prawym górnym rogu.
 
+## Powtórki
+
+Na ekranie **Dzisiaj** sprawdzisz liczbę kart na dziś lub najbliższy termin. Kropka przy zakładce **Powtórki** oznacza, że czekają tam karty. Otwórz tę zakładkę, żeby zacząć od najstarszych zaległości, wybrać konkretną lekcję albo rozwinąć datę i sprawdzić, jaki materiał wróci. Sesja obejmuje do 20 różnych kart. Nowych słów uczysz się osobno w banku lub w zestawach fiszek.
+
+- **Powtórz** przywraca kartę na koniec sesji. Jeśli przerwiesz naukę, karta pozostanie do powtórzenia.
+- **Trudne** ustawia termin na jutro i rozpoczyna cykl od początku.
+- **Umiem** planuje kolejne powtórki po 1, 3, 7, 14 i 30 dniach, a następnie co 30 dni. Wcześniejsza udana próba zachowuje ustalony termin.
+
+W banku i na fiszkach termin ustalasz przez ocenę. Sam odsłuch nie planuje powtórki. W mandaryńskim ukończenie części lekcji 0 zapisuje nowy materiał na jutro. Części ukończone przed wprowadzeniem harmonogramu wrócą przy pierwszym otwarciu kursu po aktualizacji.
+
+Przypomnienia działają w aplikacji, osobno dla każdego języka. Fluento nie wysyła powiadomień na ekran blokady.
+
 ## Postępy i prywatność
 
 Przeglądarka zapisuje postępy i notatki osobno dla każdego języka w `localStorage`. Dane nie synchronizują się między urządzeniami. Wersja lokalna i strona na GitHub Pages mają oddzielne zapisy. Wyczyszczenie danych witryny usuwa zapisane postępy.

@@ -79,3 +79,16 @@ button.theme{width:44px;flex-shrink:0}
 .dark body:has(.pin) .hero:before{background:linear-gradient(110deg,#fac8b1 35%,transparent 70%)}
 .dark .picker footer{color:var(--muted)}
 @media(max-width:800px){.dark body .hero p{font-weight:500}.card .row button{min-height:44px}}
+
+#reviewReminder{margin-bottom:16px}
+#reviewReminder .item{margin-top:0;border-left:4px solid var(--active,#5548be)}
+#reviewPanel{margin:0 auto 20px;max-width:880px}
+#reviewPanel details{margin:12px 0}
+#reviewPanel summary{cursor:pointer}
+#reviewPanel button{margin:10px 0;max-width:100%;text-align:left}
+#reviewPanel p{line-height:1.55}
+.card .row button span small{display:block;color:inherit;font-size:12px;font-weight:400;margin-top:3px}
+.card .bank-sentence{overflow-wrap:anywhere}
+aside button{position:relative}
+aside .due-dot{position:absolute;right:9px;top:8px;width:9px;height:9px;border-radius:50%;background:#df5528;box-shadow:0 0 0 1px white}
+@media(max-width:800px){aside .due-dot{right:calc(50% - 17px);top:6px}}

@@ -1,8 +1,8 @@
 // Bump the shell version when changing application files. Audio is cached separately.
 const prefix='fluento-'+self.registration.scope
-const shell=prefix+'-shell-5', sound=prefix+'-audio-1'
+const shell=prefix+'-shell-6', sound=prefix+'-audio-1'
 const root=new URL('./',self.location.href)
-const assets=['courses.js','translations.js','es/words.js','ru/words.js','es/city.svg','ru/city.svg','index.html','manifest.webmanifest','icon-192.png','icon-512.png','favicon.svg','favicon.ico','jezyki.css','angielski.css','mobile.css','mobile.js','london.svg','chinski/pekin.svg','chinski/index.html']
+const assets=['reviews.js','courses.js','translations.js','es/words.js','ru/words.js','es/city.svg','ru/city.svg','index.html','manifest.webmanifest','icon-192.png','icon-512.png','favicon.svg','favicon.ico','jezyki.css','angielski.css','mobile.css','mobile.js','london.svg','chinski/pekin.svg','chinski/index.html']
 const introAudio=Array.from({length:55},(_,i)=>'chinski/intro/'+i+'.mp3')
 for(const folder of ['','chinski/']){
  for(const file of ['app.js','bank.js','data.js','metody.js','icons.js','slowa.js','paczki.js','packs.css'])assets.push(folder+file)
