@@ -4,7 +4,7 @@ const scope='https://tomaszjader.github.io/fluento/'
 const events={},data=new Map()
 const cache={
  async addAll(requests){
-  for(const {url} of requests)if(url.includes('chinski/intro/'))data.set(url,fs.readFileSync(url.slice(scope.length)))
+  for(const {url} of requests)if(url.includes('chinski/intro/')||url.includes('chinski/audio/'))data.set(url,fs.readFileSync(url.slice(scope.length)))
  },
  async match(url){if(data.has(url))return new Response(data.get(url),{headers:{'Content-Type':'audio/mpeg'}})}
 }
@@ -13,7 +13,7 @@ vm.runInNewContext(fs.readFileSync('sw.js','utf8'),{URL,Request,Response,self:{r
  let res
  events.install({waitUntil:p=>res=p})
  await res
- assert.equal(data.size,55)
+ assert.equal(data.size,59)
  for(let [url,b] of data){
   events.fetch({request:new Request(url,{headers:{Range:'bytes=0-127'}}),respondWith:p=>res=p})
   const r=await res

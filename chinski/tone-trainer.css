@@ -1,0 +1,21 @@
+.tone-lab{max-width:560px;margin:auto;line-height:1.45;overflow-wrap:anywhere}
+.tone-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.card .tone-tabs button{margin:0;justify-content:center;padding:12px 0;background:#f6eee7;color:#82351d;font-size:clamp(14px,4vw,18px)}
+.card .tone-tabs [aria-pressed=true]{background:#aa3725;color:white}
+.card .tone-lab h2{margin:18px 0 4px}
+.card .tone-lab p{margin:8px 0 12px}
+#tone-plot{background:#f5f7fb;color:#323852;border-radius:16px;padding:12px 16px;margin:12px 0}
+#tone-plot svg{width:100%;height:auto;display:block}
+#tone-plot polyline{fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+#tone-plot .ideal{color:#5943bf;stroke-dasharray:6 7}
+#tone-plot .actual{color:#007667}
+#tone-plot small{color:#5d6276}
+#tone-plot b{font-size:14px}
+#tone-plot b:before{content:'';display:inline-block;width:28px;border-top:3px solid;margin:0 6px 4px 0}
+#tone-plot b.ideal:before{border-top-style:dashed}
+#tone-result{margin:12px 0}
+#tone-controls button:disabled{opacity:.6;cursor:wait}
+.dark #tone-plot{background:#151928;color:white}
+.dark #tone-plot .ideal{color:#c6bbff}
+.dark #tone-plot .actual{color:#51e2c5}
+.dark #tone-plot small{color:#d1d6e0}

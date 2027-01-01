@@ -1,9 +1,9 @@
 process.chdir(require("node:path").resolve(__dirname,".."))
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm')
-const dom={},localStorage={},ctx={assert,fs,localStorage,Audio:class{pause(){} play(){return Promise.resolve()}},document:{querySelector:q=>dom[q]??={},body:{classList:{toggle(){}}}},window:{addEventListener(){},scrollTo(){}},themeControl:()=>'',lucide:{createIcons(){}},vocabulary:[],notifyOffline(){},audioError(){}}
+const dom={},localStorage={},ctx={setInterval(){},assert,fs,localStorage,Audio:class{pause(){} play(){return Promise.resolve()}},document:{addEventListener(){},querySelector:q=>dom[q]??={},body:{classList:{toggle(){}}}},window:{addEventListener(){},scrollTo(){}},themeControl:()=>'',lucide:{createIcons(){}},vocabulary:[],notifyOffline(){},audioError(){}}
 vm.createContext(ctx)
 vm.runInContext(fs.readFileSync("reviews.js","utf8"),ctx)
-for(let f of ['data','metody','bank','app'])vm.runInContext(fs.readFileSync('chinski/'+f+'.js','utf8'),ctx)
+for(let f of ['data','metody','bank','tone-pitch','tone-trainer','app'])vm.runInContext(fs.readFileSync('chinski/'+f+'.js','utf8'),ctx)
 vm.runInContext(`
 assert.match($('main').innerHTML,/Zacznij od zera/)
 

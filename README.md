@@ -19,6 +19,14 @@ Fluento pomaga osobom polskojęzycznym ćwiczyć angielski i mandaryński. Słuc
 
 W zakładce **Metody** znajdziesz 12 zasad nauki z przykładami. W **Odkrywaj** możesz zapisać własną historię z poznanymi zwrotami. Aby zmienić kurs, wybierz ikonę języków w prawym górnym rogu.
 
+## Trening tonów
+
+W kursie mandaryńskiego wybierz **Trening tonów** na ekranie **Dzisiaj**, w menu **Lekcji 0** lub w zakładce **Mówienie**. Wybierz mā (mama), má (konopie), mǎ (koń) albo mà (besztać). Posłuchaj wzoru, naciśnij **Nagraj** i po komunikacie „Mów teraz” wypowiedz jedną sylabę. Możesz zakończyć próbę wcześniej lub poczekać 3 sekundy.
+
+Porównaj linię przerywaną (schemat tonu) z ciągłą (Twój głos). Możesz odsłuchać siebie. Ocena jest orientacyjna i dotyczy zmian wysokości głosu w pojedynczej sylabie. Nie rozpoznaje słów, samogłosek ani bezwzględnej wysokości tonu 1. Pełny ton 3 ćwiczymy tu w izolacji.
+
+Mikrofon wymaga zgody użytkownika oraz obsługiwanej przeglądarki na HTTPS lub localhost. Nagranie jest przetwarzane lokalnie, bez wysyłania i bez zapisywania w historii. W dziennym celu zapisujemy wyłącznie zaliczenie danego tonu. Analiza wysokości głosu metodą YIN wykorzystuje kod z projektu [Tony](https://github.com/tomaszjader/tony).
+
 ## Powtórki
 
 Na ekranie **Dzisiaj** sprawdzisz liczbę kart na dziś lub najbliższy termin. Kropka przy zakładce **Powtórki** oznacza, że czekają tam karty. Otwórz tę zakładkę, żeby zacząć od najstarszych zaległości, wybrać konkretną lekcję albo rozwinąć datę i sprawdzić, jaki materiał wróci. Sesja obejmuje do 20 różnych kart. Nowych słów uczysz się osobno w banku lub w zestawach fiszek.
