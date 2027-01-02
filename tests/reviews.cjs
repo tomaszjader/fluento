@@ -12,11 +12,29 @@ for(const lang of ['en','es','ru','zh']){
   window:{addEventListener(){},scrollTo(){}},lucide:{createIcons(){}},themeControl:()=>'',audioError(){},
   stopSpeech(){},speak(){},Audio:class{pause(){} play(){return Promise.resolve()}}
  })
- for(const file of ['progress',dir+'data',...(synthetic?['translations']:[]),dir+'metody',dir+'bank','reviews',...(dir?['chinski/tone-pitch','chinski/tone-trainer']:[]),dir+'app']){
+ for(const file of ['progress',dir+'data',...(synthetic?['translations']:[]),dir+'metody',dir+'bank','reviews','learning',...(dir?['chinski/tone-pitch','chinski/tone-trainer']:[]),dir+'app']){
   vm.runInContext(fs.readFileSync(file+'.js','utf8'),ctx)
  }
  vm.runInContext(`
  const html=()=>$('main').innerHTML
+ assert.match(html(),/Rozpocznij naukę/)
+ learn.daily()
+ assert.match(html(),/Dalej w planie/)
+ page()
+ learn.library()
+ learn.detail(1)
+ learn.toggle('stars',1)
+ learn.toggle('paused',1)
+ assert.equal(progressStore.read(lang,'').stars[1],true)
+ assert.equal(progressStore.read(lang,'').paused[1],true)
+ learn.toggle('paused',1)
+ learn.path()
+ learn.statsPage()
+ if(zh){
+  learn.mandarin()
+  for(let i=0;i<15;i++)toneTrainer.phrase(i)
+  for(let i=0;i<20;i++)toneTrainer.pairDrill(i)
+ }
  page(1)
  assert.match(html(),/Na dziś · 0/)
  assert.equal(dueReviews().length,0)

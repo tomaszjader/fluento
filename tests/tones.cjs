@@ -35,6 +35,9 @@ assert.throws(()=>pitch.analyze(noise,16000,1))
 console.log('Tone contours, short clips, noise and silence PASS')
 
 // Exercise recording, replay, permission errors, stale callbacks and cleanup.
+const sample=new Float32Array([...synth(16000,1),...new Float32Array(2400),...synth(16000,4)])
+assert(pitch.split(sample,16000,[1,4]).every(v=>v.ok))
+assert.throws(()=>pitch.split(new Float32Array(20000),16000,[2,3]))
 const controls=[{},{}],dom={},events={}
 const node=id=>dom[id]??={querySelectorAll:()=>controls,querySelector:()=>node('hint')}
 let stopped=0,revoked=0,saved=0,captured='',timer

@@ -1,0 +1,61 @@
+const {chromium}=require('playwright')
+const assert=require('node:assert/strict')
+;(async()=>{
+ const browser=await chromium.launch({args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']})
+ try{
+  for(const path of ['chinski/index.html','index.html#angielski','index.html#hiszpanski','index.html#rosyjski']){
+   const p=await browser.newPage({viewport:{width:375,height:760},isMobile:true,hasTouch:true,permissions:['microphone']})
+   const errors=[]
+   p.on('pageerror',e=>errors.push(e.message))
+   await p.goto('http://localhost:8765/'+path)
+   await p.waitForSelector('.focus-plan',{timeout:15000}).catch(()=>{throw Error(errors.join(',')||'Missing plan')})
+   await p.locator('.focus-plan button').first().click()
+   await p.waitForSelector('.plan-footer')
+   await p.evaluate(()=>{
+    page()
+    learn.library()
+    learn.detail(1)
+    learn.toggle('stars',1)
+    learn.settings()
+    learn.statsPage()
+    learn.path()
+    learn.chat()
+    learn.hear()
+    learn.audioMenu()
+    example(0)
+    const s=nextReview(null,2)
+    if(!s.memory||!(s.due>date()))throw Error('Missing FSRS')
+    db.words[0]={...s,due:date()}
+    save()
+    beginReviews()
+    showReview(true)
+    gradeReview(2)
+    learn.detail(0)
+    if(!$('main').textContent.includes('Szansa przypomnienia'))throw Error('Missing recall estimate')
+    page()
+   })
+   await p.reload()
+   await p.waitForSelector('.focus-plan')
+   assert(await p.evaluate(()=>db.stars[1]&&db.words[0].log.length===2))
+   if(path.startsWith('chinski')){
+    await p.evaluate(()=>{learn.mandarin();learn.write(0);learn.animate()})
+    await p.waitForSelector('#strokes svg path')
+    await p.evaluate(()=>{learn.quiz(0);toneTrainer.pairDrill(10);toneTrainer.phrase(5);toneTrainer.open()})
+    await p.locator('#tone-controls button').last().click()
+    await p.waitForSelector('#tone-result button',{timeout:10000})
+    await p.waitForFunction(()=>document.querySelector('#tone-result').textContent.includes('Odsłuchaj siebie'),null,{timeout:15000})
+    await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>true))
+    await p.context().setOffline(true)
+    await p.reload()
+    await p.waitForSelector('.focus-plan')
+    await p.evaluate(async()=>{for(const url of ['intro/0.mp3','audio/30.mp3']){
+     const r=await fetch(url,{headers:{Range:'bytes=0-127'}})
+     if(r.status!==206)throw Error('Offline audio')
+    }})
+   }
+   assert.deepEqual(errors,[])
+   console.log(path,'PASS')
+   await p.close()
+  }
+ }finally{await browser.close()}
+})().catch(err=>{console.error(err);process.exitCode=1})

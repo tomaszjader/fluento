@@ -33,11 +33,11 @@ Na ekranie **Dzisiaj** sprawdzisz liczbę kart na dziś lub najbliższy termin. 
 
 - **Powtórz** przywraca kartę na koniec sesji. Jeśli przerwiesz naukę, karta pozostanie do powtórzenia.
 - **Trudne** ustawia termin na jutro i rozpoczyna cykl od początku.
-- **Umiem** planuje kolejne powtórki po 1, 3, 7, 14 i 30 dniach, a następnie co 30 dni. Wcześniejsza udana próba zachowuje ustalony termin.
+- **Umiem** korzysta z FSRS w wersji publikowanej przez Pages. Bez modułu stosowane są odstępy 1, 3, 7, 14 i 30 dni. Wcześniejsza udana próba zachowuje ustalony termin.
 
 W banku i na fiszkach termin ustalasz przez ocenę. Sam odsłuch nie planuje powtórki. W mandaryńskim ukończenie części lekcji 0 zapisuje nowy materiał na jutro. Części ukończone przed wprowadzeniem harmonogramu wrócą przy pierwszym otwarciu kursu po aktualizacji.
 
-Przypomnienia działają w aplikacji, osobno dla każdego języka. Fluento nie wysyła powiadomień na ekran blokady.
+Przypomnienia działają w aplikacji, osobno dla każdego języka. Po zalogowaniu możesz włączyć Web Push dla wszystkich kursów w ustawieniach danego urządzenia. Harmonogram korzysta z ostatnich zsynchronizowanych danych.
 
 ## Postępy i prywatność
 
@@ -78,3 +78,13 @@ Na stronie wyboru języka wybierz **Zainstaluj aplikację**. Jeśli przeglądark
 Fluento domyślnie używa motywu systemowego. Przycisk z księżycem lub słońcem zmienia motyw dla obu kursów i zapamiętuje wybór.
 
 Po pierwszym wczytaniu online i zakończeniu zapisu aplikacji możesz otwierać lekcje bez sieci. Nagrania zapisują się podczas odsłuchu. Aby przygotować się do nauki w podróży, wybierz lekcję w banku słów, dotknij **Zapisz nagrania offline** i poczekaj na wynik **10/10**. Przeglądarka może usunąć dane podręczne przy braku miejsca. Pobieranie CSV i otwieranie zewnętrznych źródeł wymaga internetu.
+
+## Narzędzia nauki
+
+Na ekranie Dzisiaj wybierz Rozpocznij naukę. Plan najpierw proponuje maksymalnie 20 zaległych kart, a przy tak dużej kolejce pomija nowe słowa. Lekcja zero po mandaryńsku pozostaje spójną częścią i może przekroczyć limit o kilka haseł. Dobór przykładów liczy nieznane formy wyrazów, więc odmiana i segmentacja tekstu mogą zmienić wynik. A0–B1 to sugestie ćwiczeń, bez certyfikacji poziomu.
+
+Ustawienia w Narzędziach nauki pozwalają pobrać i scalić kopię czterech kursów. Eksport zawiera notatki oraz oceny. Nie zawiera danych logowania ani subskrypcji. Zgłoszenie treści przechodzi do GitHub dopiero po otwarciu linku do publicznego szkicu. Rozmowa z lokalnym modelem zależy od obsługi języka w przeglądarce. Scenki działają niezależnie od modelu.
+
+Przypomnienia wymagają migracji SQL, adresu API w Vault i funkcji reminders z weryfikacją użytkownika w kodzie lub osobnym uwierzytelnieniem zadania cyklicznego. Wymagają publikacji funkcji z verify_jwt=false. Nie umieszczaj sekretów w plikach. Subskrypcje są odrębne dla urządzeń. Po zmianie strefy czasowej ponownie zapisz harmonogram.
+
+Testy mobilne w Pages korzystają z Chromium i symulowanego mikrofonu. Raport kontroli słownictwa jest dostępny w artefaktach GitHub Actions. Ocena tonów sprawdza kontur wysokości głosu, a podział na sylaby jest przybliżony.

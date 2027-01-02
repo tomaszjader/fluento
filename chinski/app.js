@@ -8,13 +8,14 @@ function mark(k){let a=db.days[date()]??=[];if(!a.includes(k))a.push(k);save()}
 function play(i,r=1){player.onended=null;player.src='audio/'+i+'.mp3';player.playbackRate=r;player.play().catch(audioError)}
 const sound=i=>row(btn(icon('volume-2')+'Odsłuchaj','play('+i+')','soft')+btn('0,75×','play('+i+',.75)','soft'))
 function render(tab,body,title=nav[tab]){
+learn.beforeRender()
 toneTrainer.close();player.onended=null;player.pause()
 $('aside').innerHTML='<strong>'+icon('audio-lines')+'Fluento</strong>'+nav.map((v,i)=>btn(icon(icons[i])+v+(i===1?reviewNav():''),'page('+i+')',tab===i?'on':'')).join('')
-$('main').innerHTML='<header><h1>'+title+'</h1>'+row(btn('Pinyin','togglePin()','soft pin')+'<a class="lang-link" href="../index.html#jezyki" aria-label="Zmień język" title="Zmień język">'+icon('languages')+'<span>Mandaryński</span>'+icon('chevron-down')+'</a>'+fluentoSync.button()+themeControl())+'</header>'+body
+$('main').innerHTML='<header><h1>'+title+'</h1>'+row(btn('Pinyin','togglePin()','soft pin')+'<a class="lang-link" href="../index.html#jezyki" aria-label="Zmień język" title="Zmień język">'+icon('languages')+'<span>Mandaryński</span>'+icon('chevron-down')+'</a>'+fluentoSync.button()+themeControl())+'</header>'+body+learn.footer()
 applyPin();lucide.createIcons();window.scrollTo(0,0)}
 const cards=lessons.flatMap(l=>l[2])
 function stats(){
-let a=db.days[date()]?.length||0,day=(new Date().getDay()+6)%7
+let a=learn.count(),day=(new Date().getDay()+6)%7
 return '<div class="stack"><article><h2>Cel na dziś</h2><div class="ring" style="--n:'+Math.min(100,a*10)+'%"><div><b>'+a+' / 10</b><small>ćwiczeń</small></div></div><hr><div class="spread week">'+['Pn','Wt','Śr','Cz','Pt','So','Nd'].map((v,i)=>'<span>'+v+'<div class="'+(day===i?'today ':'')+(db.days[date(i-day)]?'green':'')+'">'+(db.days[date(i-day)]?'✓':'·')+'</div></span>').join('')+'</div></article><article><h2>Twoja nauka</h2>'+[['layers','Zdania',Object.keys(db.cards).length],['calendar-check','Dni nauki',Object.keys(db.days).length],['book-open','Lekcje i części',(Object.keys(db.done).length+sectionsZH.filter((_,k)=>introDone(k)).length)+' / 7']].map(([n,t,v])=>'<div class="spread">'+row(icon(n)+t)+'<b>'+v+'</b></div>').join('<hr>').replace('<div','<br><div')+'</article></div>'}
 // Display order is independent of audio, notes and spaced repetition IDs.
 const courseOrder=[1,0,2]
@@ -99,6 +100,7 @@ function zero(k=0,n=introPosition(k)){
  if(finished){
   if(k===0)db.zeroDone=true
   else (db.introDone??={})[k]=true
+  for(const j of steps)if(Number.isInteger(j)&&!db.basics?.[j])(db.days[date()]??=[]).push('fresh-zh-'+j)
   addBasics(k,date(1))
   save()
   const [z,p,pl]=basics[[5,11,18,24][k]]
@@ -177,6 +179,7 @@ function preview(part=0){
 }
 
 function page(t=0){
+learn.stop()
 if(t===5)return guide()
 const l=courseOrder.find(i=>!db.done[i])??courseOrder[0]
 const beginner=!db.zeroDone&&!Object.keys(db.done).length&&!Object.keys(db.cards).length&&!Object.keys(db.words||{}).length
@@ -188,9 +191,9 @@ const hero=showIntro
 let list=(m)=>courseOrder.map(i=>item('book-open',['','green','orange'][i],lessons[i][0],m===2?'Rozmowa z podpowiedziami':m===3?'Dialog, gramatyka i własna historia':m===4?(db.done[i]?'Ukończono':'Rozpocznij lekcję'):'5 zdań z nagraniami','start('+m+','+i+')')).join('')
 let shadow=item('audio-lines','green','Powtarzaj za lektorem','Shadowing · 5 zdań','start(6,'+l+')')
 let talk=item('messages-square','pink','Krótka rozmowa',lessons[l][0]+' · 5 odpowiedzi','start(2,'+l+')')
-if(!t)return render(0,'<section><div>'+reviewLink()+'<div class="hero">'+hero+'</div>'+zeroLink()+toneTrainer.link()+(showIntro?item('book-open','','Poznajmy się','Pomiń podstawy i zacznij lekcję 1','start(4,1)'):'' )+bankLink()+item('book-open','green','Jak uczą się poligloci?','12 zasad · jak ćwiczyć i dlaczego','guide()')+'<h2 class="heading">Plan na dziś</h2>'+shadow+talk+'</div>'+stats()+'</section>','Cześć!')
-if(t===4)return render(t,'<section><div>'+zeroLink()+bankLink()+list(4)+'<h2 class="heading">Poznane zdania</h2>'+(Object.keys(db.cards).map(i=>item('volume-2','green',han(cards[i].slice(1)),'Powtórka · '+db.cards[i].due,'play('+i+')')).join('')||'<p>Oceń pierwszą fiszkę, aby zobaczyć ją tutaj.</p>')+'</div>'+stats()+'</section>')
-render(t,(t===1?reviewPanel()+zeroLink()+bankLink():t===2?toneTrainer.link()+shadow+item('ear','orange','Rozpoznawanie tonów','Rozpoznaj ton sylaby „ma”','pair()'):'')+'<h2 class="heading">'+['','Fiszki · zestawy','Rozmowy','Minihistorie'][t]+'</h2>'+list(t))}
+if(!t)return render(0,'<section><div>'+learn.home()+reviewLink()+'<div class="hero">'+hero+'</div>'+zeroLink()+toneTrainer.link()+(showIntro?item('book-open','','Poznajmy się','Pomiń podstawy i zacznij lekcję 1','start(4,1)'):'' )+bankLink()+item('book-open','green','Jak uczą się poligloci?','12 zasad · jak ćwiczyć i dlaczego','guide()')+'<h2 class="heading">Dodatkowe ćwiczenia</h2>'+shadow+talk+'</div>'+stats()+'</section>','Cześć!')
+if(t===4)return render(t,'<section><div>'+item('chart-no-axes-column','green','Moje wyniki','Aktywność i najczęstsze błędy','learn.statsPage()')+zeroLink()+bankLink()+list(4)+'<h2 class="heading">Poznane zdania</h2>'+(Object.keys(db.cards).map(i=>item('volume-2','green',han(cards[i].slice(1)),'Powtórka · '+db.cards[i].due,'play('+i+')')).join('')||'<p>Oceń pierwszą fiszkę, aby zobaczyć ją tutaj.</p>')+'</div>'+stats()+'</section>')
+render(t,(t===3?learn.common():t===2?item('ear','green','Słuchanie','Ćwicz ze słuchu','learn.hear()'):'')+(t===1?reviewPanel()+zeroLink()+bankLink():t===2?toneTrainer.link()+shadow+item('ear','orange','Rozpoznawanie tonów','Rozpoznaj ton sylaby „ma”','pair()'):'')+'<h2 class="heading">'+['','Fiszki · zestawy','Rozmowy','Minihistorie'][t]+'</h2>'+list(t))}
 function start(m,l=0,skipIntro=false){
  if(!skipIntro&&l===0&&(m===4||m===1)&&!db.cards[0]&&!db.done[0]&&!introDone(3)){
   const k=introDone(2)?3:2
@@ -204,6 +207,7 @@ function card(t,s,title){render(t,'<div class="card">'+s+'</div>',title)}
 function step(show=false,prepared=false){
 let l=lessons[topic],i=queue[pos],t=mode===4?0:mode===1?1:2
 if(i===undefined){
+if(mode===2&&learn.finish())return
 if(mode===4){db.done[topic]=true;save()}
 return card(t,'<h2>'+(queue.length?'Gotowe!':'Wszystko powtórzone!')+'</h2><p>'+(queue.length?'Liczba przećwiczonych zdań · '+queue.length:'Wróć jutro lub wybierz dowolny zestaw.')+'</p>'+((mode===4||mode===1)?reviewSummary(queue.map(j=>db.cards[j])):'')+(mode===4?btn('Przećwicz rozmowę','start(2,'+topic+')','primary'):'')+btn('Wróć do planu','page()','soft'),'Podsumowanie')}
 if(!show&&!prepared&&(mode===4||mode===1)&&!db.cards[i])return preview()

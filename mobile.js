@@ -47,7 +47,21 @@ async function installApp(){
 }
 if(canCache){
  navigator.serviceWorker.register(new URL('sw.js',baseURL)).then(reg=>{
-  if(reg.waiting)notifyOffline('Aktualizacja gotowa. Zamknij wszystkie karty Fluento i otwórz ponownie.')
+  function offer(){
+   if(!navigator.serviceWorker.controller||document.getElementById('update-app'))return
+   const b=document.createElement('button')
+   b.id='update-app';b.className='primary';b.textContent='Odśwież do nowej wersji'
+   b.onclick=()=>{
+    if(!reg.waiting)return location.reload()
+    navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload(),{once:true})
+    reg.waiting.postMessage('activate')
+   }
+   document.body.append(b)
+  }
+  if(reg.waiting)offer()
+  const watch=w=>w?.addEventListener('statechange',()=>{if(w.state==='installed')offer()})
+  watch(reg.installing)
+  reg.addEventListener('updatefound',()=>watch(reg.installing))
  }).catch(()=>notifyOffline('Nie udało się przygotować trybu offline.'))
 }
 async function cacheLesson(el,n){

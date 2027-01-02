@@ -1,8 +1,8 @@
 // Bump the shell version when changing application files. Audio is cached separately.
 const prefix='fluento-'+self.registration.scope
-const shell=prefix+'-shell-8', sound=prefix+'-audio-1'
+const shell=prefix+'-shell-9', sound=prefix+'-audio-1'
 const root=new URL('./',self.location.href)
-const assets=['launch.js','progress.js','sync-client.js','sync.js','reviews.js','courses.js','translations.js','es/words.js','ru/words.js','es/city.svg','ru/city.svg','index.html','manifest.webmanifest','icon-192.png','icon-512.png','favicon.svg','favicon.ico','jezyki.css','angielski.css','mobile.css','mobile.js','london.svg','chinski/pekin.svg','chinski/index.html']
+const assets=['study-sdk.js','reminders.js','learning.js','launch.js','progress.js','sync-client.js','sync.js','reviews.js','courses.js','translations.js','es/words.js','ru/words.js','es/city.svg','ru/city.svg','index.html','manifest.webmanifest','icon-192.png','icon-512.png','favicon.svg','favicon.ico','jezyki.css','angielski.css','mobile.css','mobile.js','london.svg','chinski/pekin.svg','chinski/index.html']
 assets.push('chinski/tone-pitch.js','chinski/tone-trainer.js','chinski/tone-trainer.css')
 const toneAudio=[30,31,32,33].map(i=>'chinski/audio/'+i+'.mp3')
 const introAudio=Array.from({length:55},(_,i)=>'chinski/intro/'+i+'.mp3')
@@ -53,3 +53,13 @@ self.addEventListener('fetch',event=>{
   })())
  }
 })
+
+self.addEventListener('push',event=>{
+ const n=event.data?.json()?.amount
+ if(n>0)event.waitUntil(self.registration.showNotification('Fluento · czas na powtórkę',{body:'Karty na dziś we wszystkich kursach · '+n,icon:new URL('icon-192.png',root).href,tag:'fluento-review'}))
+})
+self.addEventListener('notificationclick',event=>{
+ event.notification.close()
+ event.waitUntil(self.clients.openWindow(root.href))
+})
+self.addEventListener('message',event=>{if(event.data==='activate')event.waitUntil(self.skipWaiting())})
