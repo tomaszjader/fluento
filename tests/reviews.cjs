@@ -2,17 +2,17 @@ process.chdir(require('node:path').resolve(__dirname,'..'))
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm')
 for(const lang of ['en','es','ru','zh']){
  const dir=lang==='zh'?'chinski/':''
- const dom={},localStorage={}
+ const dom={},localStorage={getItem(k){return this[k]??null},setItem(k,v){this[k]=v}}
  const synthetic=['es','ru'].includes(lang)
  const word=dir?'茶':lang==='ru'?'чай':lang==='es'?'té':'tea'
  const vocabulary=Array.from({length:4000},()=>[word,'herbata',word+'!','Herbata!','chá','chá',[]])
  const ctx=vm.createContext({
   assert,lang,language:lang,synthetic,storageKey:lang,vocabulary,localStorage,
-  setInterval(){},document:{addEventListener(){},querySelector:q=>dom[q]??={},body:{classList:{toggle(){}}}},
+  structuredClone,fluentoSync:{button:()=>""},setInterval(){},document:{addEventListener(){},querySelector:q=>dom[q]??={},body:{classList:{toggle(){}}}},
   window:{addEventListener(){},scrollTo(){}},lucide:{createIcons(){}},themeControl:()=>'',audioError(){},
   stopSpeech(){},speak(){},Audio:class{pause(){} play(){return Promise.resolve()}}
  })
- for(const file of [dir+'data',...(synthetic?['translations']:[]),dir+'metody',dir+'bank','reviews',...(dir?['chinski/tone-pitch','chinski/tone-trainer']:[]),dir+'app']){
+ for(const file of ['progress',dir+'data',...(synthetic?['translations']:[]),dir+'metody',dir+'bank','reviews',...(dir?['chinski/tone-pitch','chinski/tone-trainer']:[]),dir+'app']){
   vm.runInContext(fs.readFileSync(file+'.js','utf8'),ctx)
  }
  vm.runInContext(`

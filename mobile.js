@@ -3,7 +3,7 @@ const darkMedia=matchMedia('(prefers-color-scheme: dark)')
 function setTheme(dark){
  document.documentElement.classList.toggle('dark',dark)
  document.querySelector('meta[name="theme-color"]').content=dark?'#101116':'#f8f9fc'
- for(const el of document.querySelectorAll('.theme')){
+ for(const el of document.querySelectorAll('.theme:not(.cloud-button)')){
   el.title=dark?'Włącz jasny motyw':'Włącz ciemny motyw'
   el.setAttribute('aria-label',el.title)
  }

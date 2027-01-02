@@ -1,7 +1,8 @@
 process.chdir(require("node:path").resolve(__dirname,".."))
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm')
-const dom={},localStorage={},ctx={setInterval(){},assert,fs,localStorage,Audio:class{pause(){} play(){return Promise.resolve()}},document:{addEventListener(){},querySelector:q=>dom[q]??={},body:{classList:{toggle(){}}}},window:{addEventListener(){},scrollTo(){}},themeControl:()=>'',lucide:{createIcons(){}},vocabulary:[],notifyOffline(){},audioError(){}}
+const dom={},localStorage={getItem(k){return this[k]??null},setItem(k,v){this[k]=v}},ctx={structuredClone,fluentoSync:{button:()=>""},setInterval(){},assert,fs,localStorage,Audio:class{pause(){} play(){return Promise.resolve()}},document:{addEventListener(){},querySelector:q=>dom[q]??={},body:{classList:{toggle(){}}}},window:{addEventListener(){},scrollTo(){}},themeControl:()=>'',lucide:{createIcons(){}},vocabulary:[],notifyOffline(){},audioError(){}}
 vm.createContext(ctx)
+vm.runInContext(fs.readFileSync("progress.js","utf8"),ctx)
 vm.runInContext(fs.readFileSync("reviews.js","utf8"),ctx)
 for(let f of ['data','metody','bank','tone-pitch','tone-trainer','app'])vm.runInContext(fs.readFileSync('chinski/'+f+'.js','utf8'),ctx)
 vm.runInContext(`
