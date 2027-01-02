@@ -1,1 +1,8 @@
 *.pdf
+.env
+.env.*
+node_modules/
+dist/
+.supabase/
+supabase/.temp/
+*.local.js

@@ -41,7 +41,13 @@ Przypomnienia działają w aplikacji, osobno dla każdego języka. Fluento nie w
 
 ## Postępy i prywatność
 
-Przeglądarka zapisuje postępy i notatki osobno dla każdego języka w `localStorage`. Dane nie synchronizują się między urządzeniami. Wersja lokalna i strona na GitHub Pages mają oddzielne zapisy. Wyczyszczenie danych witryny usuwa zapisane postępy.
+Fluento otwiera ostatni kurs na tym urządzeniu. Ikona języków nadal otwiera listę. Odznacz **Otwieraj ostatnio używany język przy starcie**, jeśli wolisz zawsze zaczynać od wyboru języka.
+
+Gość uczy się lokalnie bez zakładania konta. W wersji z włączoną synchronizacją wybierz ikonę chmury i **Kontynuuj z Google**. Przy logowaniu możesz dołączyć postępy i notatki gościa z urządzenia. Na drugim urządzeniu użyj tego samego konta. Zmiany zapisują się lokalnie, a po połączeniu z internetem trafiają do Supabase. Przed zmianą urządzenia możesz wybrać **Synchronizuj teraz** i sprawdzić status.
+
+Konta i gość mają osobne zapisy. Po wylogowaniu kopia konta zostaje w pamięci tej przeglądarki do następnego logowania. Nie używaj tej funkcji na współdzielonym urządzeniu bez zaufanego profilu przeglądarki. Wyczyszczenie danych witryny usuwa lokalne zapisy, również te jeszcze niewysłane. Nagrania z mikrofonu, motyw i ustawienie języka startowego pozostają na urządzeniu.
+
+[Konfiguracja synchronizacji dla administratora](SYNC.md)
 
 ## Uruchomienie lokalne
 
@@ -55,7 +61,7 @@ cd fluento
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Otwórz [lokalną stronę Fluento](http://127.0.0.1:8000/). Projekt korzysta z HTML, CSS i JavaScriptu bez etapu kompilacji. GitHub Pages publikuje stronę z katalogu głównego gałęzi `main`.
+Otwórz [lokalną stronę Fluento](http://127.0.0.1:8000/). Projekt korzysta z HTML, CSS i JavaScriptu bez etapu kompilacji. Synchronizacja wymaga osobnego wdrożenia opisanego w SYNC.md.
 
 ## Materiały i źródła
 

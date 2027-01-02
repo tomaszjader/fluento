@@ -2,15 +2,15 @@ const $=q=>document.querySelector(q), icon=n=>'<em data-lucide="'+n+'"></em>', b
 const btn=(t,a,c='')=>'<button class="'+c+'" onclick="'+a+'">'+t+'</button>', row=s=>'<div class="row">'+s+'</div>', item=(n,c,t,s,a)=>btn(box(n,c)+'<span>'+t+'<small>'+s+'</small></span>'+icon('chevron-right'),a,'item')
 const nav=['Dzisiaj','Powtórki','Mówienie','Odkrywaj','Postępy','Metody'],icons=['house','layers','mic','compass','chart-no-axes-column','book-open']
 const date=(d=0)=>{let x=new Date();x.setDate(x.getDate()+d);return x.toLocaleDateString('sv-SE')}
-let db=JSON.parse(localStorage.fluentoZH||'{"cards":{},"days":{},"done":{},"notes":{}}'),player=new Audio(),queue=[],mode=0,pos=0,topic=0
-function save(){localStorage.fluentoZH=JSON.stringify(db)}
+let db=progressStore.open('zh'),player=new Audio(),queue=[],mode=0,pos=0,topic=0
+function save(){progressStore.save('zh',db)}
 function mark(k){let a=db.days[date()]??=[];if(!a.includes(k))a.push(k);save()}
 function play(i,r=1){player.onended=null;player.src='audio/'+i+'.mp3';player.playbackRate=r;player.play().catch(audioError)}
 const sound=i=>row(btn(icon('volume-2')+'Odsłuchaj','play('+i+')','soft')+btn('0,75×','play('+i+',.75)','soft'))
 function render(tab,body,title=nav[tab]){
 toneTrainer.close();player.onended=null;player.pause()
 $('aside').innerHTML='<strong>'+icon('audio-lines')+'Fluento</strong>'+nav.map((v,i)=>btn(icon(icons[i])+v+(i===1?reviewNav():''),'page('+i+')',tab===i?'on':'')).join('')
-$('main').innerHTML='<header><h1>'+title+'</h1>'+row(btn('Pinyin','togglePin()','soft pin')+'<a class="lang-link" href="../index.html" aria-label="Zmień język" title="Zmień język">'+icon('languages')+'<span>Mandaryński</span>'+icon('chevron-down')+'</a>'+themeControl())+'</header>'+body
+$('main').innerHTML='<header><h1>'+title+'</h1>'+row(btn('Pinyin','togglePin()','soft pin')+'<a class="lang-link" href="../index.html#jezyki" aria-label="Zmień język" title="Zmień język">'+icon('languages')+'<span>Mandaryński</span>'+icon('chevron-down')+'</a>'+fluentoSync.button()+themeControl())+'</header>'+body
 applyPin();lucide.createIcons();window.scrollTo(0,0)}
 const cards=lessons.flatMap(l=>l[2])
 function stats(){

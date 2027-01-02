@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fluento • Wybór języka</title>
 <link rel="stylesheet" href="jezyki.css">
+<script src="launch.js"></script>
 <script src="courses.js"></script>
 <script>
 if(course){
@@ -57,6 +58,9 @@ window.addEventListener('hashchange',()=>location.reload())
 <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
 <link rel="stylesheet" href="mobile.css">
 <script src="mobile.js"></script>
+<script src="progress.js"></script>
+<script src="sync-client.js"></script>
+<script src="sync.js"></script>
 </head>
 <body>
 <template id="choice">
@@ -83,6 +87,7 @@ window.addEventListener('hashchange',()=>location.reload())
 </a>
 </nav>
 <footer><i data-lucide="bookmark-check"></i>Postępy zapisują się osobno dla każdego języka.</footer>
+<label class="resume-choice"><input type="checkbox" id="remember-course"> Otwieraj ostatnio używany język przy starcie</label>
 <div class="tools">
 <button id="installApp" class="install" onclick="installApp()"><em data-lucide="download"></em>Zainstaluj aplikację</button>
 </div>
@@ -105,7 +110,8 @@ if(course){
 }else{
  document.body.className='picker'
  document.body.append(document.querySelector('#choice').content.cloneNode(true))
- document.querySelector('.tools').insertAdjacentHTML('beforeend',themeControl())
+ fluentoLaunch.setup()
+ document.querySelector('.tools').insertAdjacentHTML('beforeend',fluentoSync.button()+themeControl())
  if(!canCache)document.getElementById('installApp').hidden=true
  lucide.createIcons()
 }

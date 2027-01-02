@@ -1,0 +1,56 @@
+name: Fluento Pages
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: fluento-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.FLUENTO_PAGES == 'true')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test learning and synchronization
+        run: |
+          node tests/mandarin.cjs
+          node tests/mandarin-offline.cjs
+          node tests/tones.cjs
+          node tests/reviews.cjs
+          node tests/sync.cjs
+      - name: Prepare static site and Supabase client
+        run: |
+          mkdir -p "$RUNNER_TEMP/site" "$RUNNER_TEMP/sdk"
+          git ls-files -z -- '*.html' '*.js' '*.css' '*.webmanifest' '*.svg' '*.png' '*.ico' '*.mp3' '*.wav' '*.csv' | tar --null -T - -cf - | tar -xf - -C "$RUNNER_TEMP/site"
+          cd "$RUNNER_TEMP/sdk"
+          npm install --ignore-scripts --no-audit --no-fund @supabase/supabase-js@2.120.1 esbuild@0.27.4
+          echo 'export {createClient} from "@supabase/supabase-js"' > provider.js
+          ./node_modules/.bin/esbuild provider.js --bundle --platform=browser --format=iife --global-name=FluentoSDK --minify --outfile=sdk.js
+      - name: Configure public client in deployment artifact only
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: node scripts/build-provider.cjs "$RUNNER_TEMP/site" "$RUNNER_TEMP/sdk/sdk.js"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/site
+  deploy:
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

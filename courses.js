@@ -6,7 +6,6 @@
 const course=courses[location.hash]
 const [lang,language,adverb,today]=course||[]
 const synthetic=lang==='ru'||lang==='es'
-const storageKey=synthetic?'fluento.'+lang:'fluento'
 let utterance
 function stopSpeech(){
  if(!utterance)return

@@ -92,3 +92,12 @@ button.theme{width:44px;flex-shrink:0}
 aside button{position:relative}
 aside .due-dot{position:absolute;right:9px;top:8px;width:9px;height:9px;border-radius:50%;background:#df5528;box-shadow:0 0 0 1px white}
 @media(max-width:800px){aside .due-dot{right:calc(50% - 17px);top:6px}}
+.picker .tools{flex-wrap:wrap}
+.resume-choice{display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;margin:16px auto;font-size:15px;line-height:1.45}
+.resume-choice input,#import-guest{accent-color:#6547ee;width:18px;height:18px;flex-shrink:0}
+#cloud-dialog{box-sizing:border-box;width:min(92vw,460px);padding:24px;margin:auto;border:1px solid #dedeea;border-radius:22px;font:16px/1.5 system-ui;overflow-wrap:anywhere}
+#cloud-dialog::backdrop{background:#12132985}
+#cloud-dialog p,#cloud-dialog label,#cloud-dialog h2{display:block;margin:0 0 16px;line-height:1.5}
+#cloud-dialog button{margin:8px 0;width:100%;border-radius:14px;cursor:pointer;justify-content:center;padding:12px;border:1px solid #dedeea;font:bold 15px system-ui}
+#cloud-dialog .primary{background:#5546bf;color:white}
+@media(max-width:440px){header .row{flex-wrap:wrap;justify-content:end}header .cloud-button{width:38px;min-width:38px;padding:8px}}
