@@ -7,7 +7,7 @@ const assert=require('node:assert/strict')
    const p=await browser.newPage({viewport:{width:375,height:760},isMobile:true,hasTouch:true,permissions:['microphone']})
    const errors=[]
    p.on('pageerror',e=>errors.push(e.message))
-   await p.goto('http://localhost:8765/'+path)
+   await p.goto('http://127.0.0.1:8765/'+path)
    await p.waitForSelector('.focus-plan',{timeout:15000}).catch(()=>{throw Error(errors.join(',')||'Missing plan')})
    await p.locator('.focus-plan button').first().click()
    await p.waitForSelector('.plan-footer')
