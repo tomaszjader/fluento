@@ -11,7 +11,7 @@ concurrency:
 jobs:
   build:
     if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.FLUENTO_PAGES == 'true')
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
@@ -49,7 +49,7 @@ jobs:
           cp tests/mobile.cjs "$RUNNER_TEMP/sdk/"
           cd "$RUNNER_TEMP/sdk"
           ./node_modules/.bin/playwright install chromium --only-shell
-          python3 -m http.server 8765 --directory "$RUNNER_TEMP/site" > /dev/null 2>&1 &
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/site" > /dev/null 2>&1 &
           node mobile.cjs
       - name: Configure public client in deployment artifact only
         env:
@@ -67,7 +67,7 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
