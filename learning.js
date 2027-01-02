@@ -24,7 +24,7 @@ const learn=(()=>{
  const lexical=t=>/\p{L}/u.test(t)
  function known(){
   const set=new Set(Object.keys(db.words||{}).filter(i=>db.words[i].level>0).map(i=>word(i).toLowerCase()))
-  if(zh)for(const i in db.basics)set.add(basics[i][0])
+  if(zh)for(const i in db.basics)if(db.basics[i].level)set.add(basics[i][0])
   for(const i in db.starters)if(db.starters[i]?.level)set.add((foundations[i]?.[0]||'').split(zh?' ':'|')[0].toLowerCase())
   return set
  }
@@ -73,7 +73,8 @@ const learn=(()=>{
  const nextZero=()=>zh?sectionsZH.findIndex((_,k)=>!introDone(k)):starter.findIndex((_,i)=>!db.starters?.[i])
  function home(){
   const due=dueReviews().length, n=due>=20?0:newLeft()
-  return '<article class="focus-plan"><small>TWÓJ PLAN · '+new Date().toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'})+'</small><h2>'+ (due?'Najpierw powtórki':nextZero()>=0?'Od słowa do zdania':'Czas na praktykę')+'</h2><p>Powtórki · '+due+' &nbsp; Nowe słowa · do '+n+'<br>'+(zh?'Tony · ':'')+'Słuchanie · rozmowa</p>'+btn('Rozpocznij naukę '+icon('arrow-right'),'learn.daily()','primary')+'</article>'+common()
+  const intro=nextZero()
+  return '<article class="focus-plan"><small>TWÓJ PLAN · '+new Date().toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'})+'</small><h2>'+ (due?'Najpierw powtórki':nextZero()>=0?'Od słowa do zdania':'Czas na praktykę')+'</h2><p>Powtórki · '+due+' &nbsp; '+(zh&&intro>=0&&n?'Lekcja 0 · część '+(intro+1):'Nowe słowa · do '+n)+'<br>'+(zh?'Tony · ':'')+'Słuchanie'+(intro<0?' · rozmowa':'')+'</p>'+btn('Rozpocznij naukę '+icon('arrow-right'),'learn.daily()','primary')+'</article>'+common()
  }
  function hub(){
   const links=[
@@ -190,7 +191,7 @@ const learn=(()=>{
   if(!prev)(db.days[date()]??=[]).push('fresh-basic-'+i)
   mark('starter'+i)
   if(!r)return basic(i)
-  if(active)return i+1<round.basicStop?basic(i+1):advance()
+  if(active)return i+1<round?.basicStop?basic(i+1):advance()
   if(i+1<foundations.length)return basic(i+1)
   path()
  }
