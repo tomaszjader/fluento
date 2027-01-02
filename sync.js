@@ -130,6 +130,7 @@ const fluentoSync=(()=>{
   clearTimeout(timer)
   if(provider){
    try{
+    if(typeof reminders!=='undefined')await reminders.disable()
     const {error}=await getClient().auth.signOut({scope:'local'})
     if(error)throw error
    }catch{return status('Nie udało się zakończyć sesji. Połącz się z internetem i spróbuj ponownie.')}
@@ -174,5 +175,5 @@ const fluentoSync=(()=>{
    window.addEventListener('load',sync)
   }
  }
- return {button,panel,callback,sync}
+ return {button,panel,callback,sync,getClient}
 })()

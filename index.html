@@ -103,7 +103,7 @@ window.addEventListener('hashchange',()=>location.reload())
 <script>
 if(course){
  document.body.append(document.createElement('aside'),document.createElement('main'))
- for(const name of ['data',...(synthetic?['translations',lang+'/words']:['slowa','paczki']),'metody','bank','reviews','app']){
+ for(const name of ['data',...(synthetic?['translations',lang+'/words']:['slowa','paczki']),'metody','bank','reviews','study-sdk','reminders','learning','app']){
   const script=document.createElement('script')
   script.async=false;script.src=name+'.js';document.body.append(script)
  }

@@ -26,14 +26,31 @@ jobs:
           node tests/tones.cjs
           node tests/reviews.cjs
           node tests/sync.cjs
+          node scripts/audit.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: content-audit
+          path: audit-report.json
       - name: Prepare static site and Supabase client
         run: |
           mkdir -p "$RUNNER_TEMP/site" "$RUNNER_TEMP/sdk"
           git ls-files -z -- '*.html' '*.js' '*.css' '*.webmanifest' '*.svg' '*.png' '*.ico' '*.mp3' '*.wav' '*.csv' | tar --null -T - -cf - | tar -xf - -C "$RUNNER_TEMP/site"
           cd "$RUNNER_TEMP/sdk"
-          npm install --ignore-scripts --no-audit --no-fund @supabase/supabase-js@2.120.1 esbuild@0.27.4
+          npm install --ignore-scripts --no-audit --no-fund @supabase/supabase-js@2.120.1 esbuild@0.27.4 ts-fsrs@5 hanzi-writer@3 hanzi-writer-data@2.0.1 playwright@1.56.1
+          echo 'export {fsrs,createEmptyCard} from "ts-fsrs";export {default as Writer} from "hanzi-writer";' > study.js
+          node -e 'console.log("export const strokes="+JSON.stringify(Object.fromEntries([..."人大口日月好妈我你水茶马"].map(z=>[z,require("./node_modules/hanzi-writer-data/"+z+".json")]))))' >> study.js
+          ./node_modules/.bin/esbuild study.js --bundle --platform=browser --format=iife --global-name=FluentStudy --minify --outfile="$RUNNER_TEMP/site/study-sdk.js"
+          find node_modules/hanzi-writer-data node_modules/hanzi-writer node_modules/ts-fsrs -maxdepth 1 \( -iname '*arphic*' -o -iname 'license*' \) -type f -exec cat {} + > "$RUNNER_TEMP/site/chinski/strokes-license.txt"
           echo 'export {createClient} from "@supabase/supabase-js"' > provider.js
           ./node_modules/.bin/esbuild provider.js --bundle --platform=browser --format=iife --global-name=FluentoSDK --minify --outfile=sdk.js
+      - name: Test mobile navigation, memory, microphone and offline audio
+        timeout-minutes: 6
+        run: |
+          cp tests/mobile.cjs "$RUNNER_TEMP/sdk/"
+          cd "$RUNNER_TEMP/sdk"
+          ./node_modules/.bin/playwright install chromium --only-shell
+          python3 -m http.server 8765 --directory "$RUNNER_TEMP/site" > /dev/null 2>&1 &
+          node mobile.cjs
       - name: Configure public client in deployment artifact only
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}

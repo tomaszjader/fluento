@@ -101,3 +101,28 @@ aside .due-dot{position:absolute;right:9px;top:8px;width:9px;height:9px;border-r
 #cloud-dialog button{margin:8px 0;width:100%;border-radius:14px;cursor:pointer;justify-content:center;padding:12px;border:1px solid #dedeea;font:bold 15px system-ui}
 #cloud-dialog .primary{background:#5546bf;color:white}
 @media(max-width:440px){header .row{flex-wrap:wrap;justify-content:end}header .cloud-button{width:38px;min-width:38px;padding:8px}}
+
+.focus-plan{background:linear-gradient(115deg,#154742,#206c5a);color:white;margin-bottom:16px;text-align:left;padding:24px;border-radius:22px}
+.focus-plan :is(small,h2,p){color:white}
+.focus-plan .primary{background:white;color:#174e43}
+.learn-box{line-height:1.55;overflow-wrap:anywhere;min-width:0}
+.learn-box details,.learn-box h3{margin:18px 0 10px}
+.learn-box summary{cursor:pointer;font-weight:650;padding:9px}
+.learn-box input,.learn-box select,.bank select{max-width:100%;font:inherit}
+.learn-box input[type=checkbox]{width:19px;height:19px;accent-color:#128669}
+.learn-box .row,.plan-footer,.days-push{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.days-push label{display:grid;justify-items:center;margin-block:14px}
+.plan-footer{margin:16px auto}
+.activity,.pairs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-block:12px}
+.activity span{font-size:clamp(10px,2.4vw,14px);border-radius:8px;background:#8198af22;padding:7px 0;text-align:center}
+.activity [data-count="1"]{background:#45bc983d}
+.activity [data-count="2"]{background:#45bc9880}
+.activity [data-count="3"]{background:#127660;color:white}
+.pairs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card .pairs button{padding:10px 0;margin:0;justify-content:center}
+.word-line{margin:18px auto}
+.card .lexeme{display:inline;padding:4px 2px;margin:0;background:none;color:inherit;font-size:1.35rem}
+.card .lexeme.unknown{background:#fcebb4;color:#553b00}
+#strokes{margin:14px auto;touch-action:none;width:220px;max-width:100%}
+#strokes svg{width:100%;height:auto;aspect-ratio:1}
+#update-app{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:1000}

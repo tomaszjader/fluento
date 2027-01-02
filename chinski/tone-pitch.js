@@ -145,5 +145,35 @@ function assess(points,tone){
   if(!hint && error>.29)hint='Spróbuj wykonać ruch płynniej. Porównaj obie linie na wykresie.';
   return {ok:!hint,hint:hint||'Przebieg głosu pasuje do wzoru. Powtórz go lub wybierz następny ton.'};
 }
-return {analyze,target};
+// Estimate boundaries around even beats by looking for local energy minima.
+function split(samples,rate,tones){
+ const hop=Math.round(rate*.01),energy=[]
+ for(let i=0;i<samples.length;i+=hop){
+  let sum=0
+  for(let j=i;j<Math.min(i+hop,samples.length);j++)sum+=samples[j]**2
+  energy.push(Math.sqrt(sum/hop))
+ }
+ const peak=Math.max(...energy),voiced=v=>v>Math.max(.002,peak*.08)
+ const first=energy.findIndex(voiced),last=energy.findLastIndex(voiced)+1
+ const width=(last-first)/tones.length
+ if(first<0||width<14)throw Error('Powiedz sylaby wolniej i wyraźniej.')
+ let start=first
+ return tones.map((tone,i)=>{
+  const center=first+width*(i+1)
+  let end=last,cost=Infinity
+  if(i<tones.length-1)for(let j=Math.ceil(center-.32*width);j<center+.32*width;j++){
+   const score=energy[j]/peak+.25*Math.abs(j-center)/width
+   if(score<cost){end=j;cost=score}
+  }
+  const clip=samples.subarray(start*hop,end*hop)
+  start=end
+  if(!tone)return {ok:null,hint:'Ton neutralny'}
+  try{
+   const r=analyze(clip,rate,tone)
+   if(tone===3&&i<tones.length-1)return {...r,ok:null,hint:'Ton trzeci w środku frazy może pozostać niski.'}
+   return r
+  }catch{return {ok:null,hint:'Za krótka lub niewyraźna sylaba.'}}
+ })
+}
+return {analyze,target,split};
 })();

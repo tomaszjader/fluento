@@ -4,7 +4,7 @@ const dom={},localStorage={getItem(k){return this[k]??null},setItem(k,v){this[k]
 vm.createContext(ctx)
 vm.runInContext(fs.readFileSync("progress.js","utf8"),ctx)
 vm.runInContext(fs.readFileSync("reviews.js","utf8"),ctx)
-for(let f of ['data','metody','bank','tone-pitch','tone-trainer','app'])vm.runInContext(fs.readFileSync('chinski/'+f+'.js','utf8'),ctx)
+for(let f of ['data','metody','bank','tone-pitch','tone-trainer','../learning','app'])vm.runInContext(fs.readFileSync('chinski/'+f+'.js','utf8'),ctx)
 vm.runInContext(`
 assert.match($('main').innerHTML,/Zacznij od zera/)
 
